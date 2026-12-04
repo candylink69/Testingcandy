@@ -269,7 +269,6 @@ function injectMenuButton() {
     const btn = document.createElement('div');
     btn.id = 'menuToggleBtn';
     btn.innerHTML = '☰';
-    btn.style.cssText = `position: fixed; top: 6px; left: 12px; z-index: 10000; font-size: 20px; color: #ff9900; cursor: pointer; background: rgba(0,0,0,0.5); padding: 2px 10px; border-radius: 6px; border: 1px solid #ff6600; user-select: none; line-height: 1.5;`;
     btn.onclick = function(e) {
         e.stopPropagation();
         const drawer = document.getElementById('menuDrawer');
