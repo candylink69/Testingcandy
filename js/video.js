@@ -98,7 +98,7 @@ function renderRelatedVideos() {
         const hasTitle = v.title && v.title.trim().length > 0;
         const alignClass = hasTitle ? 'left' : 'center';
         const idDisplay = v.id ? `${escapeHtml(v.id)}:-` : '';
-        const titleDisplay = hasTitle ? bubbleText(v.title.substring(0, 50)) : '';
+        const titleDisplay = hasTitle ? bubbleText(v.title) : '';
 
             // ✅ Yahan HTML change kiya gaya hai taaki latest-card CSS apply ho sake
         html += `
