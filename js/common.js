@@ -72,6 +72,16 @@ function toggleGifSubmenu(e) {
     if (arrow) arrow.textContent = isOpen ? '▾' : '▴';
 }
 
+// Nested Submenu Toggle (Caption / Normal Categories ke liye)
+function toggleSubSubmenu(listId, arrowId) {
+    const list = document.getElementById(listId);
+    const arrow = document.getElementById(arrowId);
+    if (!list) return;
+    const isOpen = list.style.display !== 'none';
+    list.style.display = isOpen ? 'none' : 'block';
+    if (arrow) arrow.textContent = isOpen ? '▾' : '▴';
+}
+
 // ========== CATEGORIES SUBMENU TOGGLE (NEW) ==========
 function toggleCategorySubmenu(e) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -101,20 +111,30 @@ function loadSideMenu() {
                 <li><a href="${basePath}index.html?tab=trending" onclick="goToTab('trending'); return false;" class="menu-link" data-page="trending">⚡ Trending</a></li>
 
                 <li class="menu-has-submenu">
-                    <a href="#" class="menu-link" onclick="toggleGifSubmenu(event); return false;">
-                        <span>🎞️ GIFs</span>
-                        <span id="gifSubmenuArrow" class="submenu-arrow">▾</span>
-                    </a>
-                    <ul id="gifSubmenu" class="menu-submenu" style="display:none;">
-                        <li><a href="${basePath}gifs/" class="menu-link">🏠 GIFs Home</a></li>
-                        <li><a href="${basePath}gifs/?type=captioned" class="menu-link">💬 Caption GIFs</a></li>
-                        <li><a href="${basePath}gifs/?type=normal" class="menu-link">🖼️ Normal GIFs</a></li>
-                        <li class="submenu-heading">📁 Caption Categories</li>
-                        <li id="gifCaptionedCats" class="menu-submenu-list"></li>
-                        <li class="submenu-heading">📁 Normal Categories</li>
-                        <li id="gifNormalCats" class="menu-submenu-list"></li>
-                    </ul>
-                </li>
+    <a href="${basePath}gifs/" class="menu-link" onclick="toggleGifSubmenu(event); return false;">
+        <span>🎞️ GIFs</span>
+        <span id="gifSubmenuArrow" class="submenu-arrow">▾</span>
+    </a>
+    <ul id="gifSubmenu" class="menu-submenu" style="display:none;">
+        <li><a href="${basePath}gifs/" class="menu-link">🏠 GIFs Home</a></li>
+        <li><a href="${basePath}gifs/?type=captioned" class="menu-link">💬 Caption GIFs</a></li>
+        <li><a href="${basePath}gifs/?type=normal" class="menu-link">🖼️ Normal GIFs</a></li>
+        
+        <!-- NAYA: Caption Categories Nested -->
+        <li class="submenu-heading-toggle" onclick="toggleSubSubmenu('gifCaptionCatsList', 'gifCaptionArrow')">
+            <span>📁 Caption Categories</span>
+            <span id="gifCaptionArrow" class="submenu-arrow">▾</span>
+        </li>
+        <li><ul id="gifCaptionCatsList" class="nested-submenu" style="display:none;"></ul></li>
+        
+        <!-- NAYA: Normal Categories Nested -->
+        <li class="submenu-heading-toggle" onclick="toggleSubSubmenu('gifNormalCatsList', 'gifNormalArrow')">
+            <span>📁 Normal Categories</span>
+            <span id="gifNormalArrow" class="submenu-arrow">▾</span>
+        </li>
+        <li><ul id="gifNormalCatsList" class="nested-submenu" style="display:none;"></ul></li>
+    </ul>
+</li>
 
                 <li class="menu-has-submenu">
                     <a href="#" class="menu-link" onclick="toggleCategorySubmenu(event); return false;">
@@ -157,13 +177,13 @@ function loadSideMenu() {
 
     // GIFs Categories Load
     fetch(basePath + 'gifs/categories.json')
-        .then(r => r.ok ? r.json() : { captioned: [], normal: [] })
-        .then(cats => {
-            const cEl = document.getElementById('gifCaptionedCats');
-            const nEl = document.getElementById('gifNormalCats');
-            if (cEl) cEl.innerHTML = (cats.captioned || []).map(c => `<a href="${basePath}gifs/?type=captioned&category=${encodeURIComponent(c.id)}" class="menu-link">▶ ${c.name}</a>`).join('') || '<span class="submenu-loading">—</span>';
-            if (nEl) nEl.innerHTML = (cats.normal || []).map(c => `<a href="${basePath}gifs/?type=normal&category=${encodeURIComponent(c.id)}" class="menu-link">▶ ${c.name}</a>`).join('') || '<span class="submenu-loading">—</span>';
-        })
+    .then(r => r.ok ? r.json() : { captioned: [], normal: [] })
+    .then(cats => {
+        const cEl = document.getElementById('gifCaptionCatsList');
+        const nEl = document.getElementById('gifNormalCatsList');
+        if (cEl) cEl.innerHTML = (cats.captioned || []).map(c => `<li><a href="${basePath}gifs/?type=captioned&category=${encodeURIComponent(c.id)}" class="menu-link">▶ ${c.name}</a></li>`).join('');
+        if (nEl) nEl.innerHTML = (cats.normal || []).map(c => `<li><a href="${basePath}gifs/?type=normal&category=${encodeURIComponent(c.id)}" class="menu-link">▶ ${c.name}</a></li>`).join('');
+    })
         .catch(() => {});
 
     highlightActiveMenu();
