@@ -178,10 +178,13 @@ function loadHeader() {
     const container = document.getElementById('headerContainer');
     if (!container) return;
     
-    // Purana box waisa hi rakha hai, bas andar Logo aur Text daal diya hai
+    // alt="" kar diya taaki text na dikhe, aur onerror se toota icon bhi hat jayega
     container.innerHTML = `
         <div class="title">
-            <img src="${basePath}icons/android-chrome-192x192.png" class="header-inline-logo" alt="Logo"> 
+            <img src="${basePath}icons/android-chrome-192x192.png" 
+                 class="header-inline-logo" 
+                 alt="" 
+                 onerror="this.style.display='none'"> 
             CandyLink69
         </div>
     `;
