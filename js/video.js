@@ -100,18 +100,18 @@ function renderRelatedVideos() {
         const idDisplay = v.id ? `${escapeHtml(v.id)}:-` : '';
         const titleDisplay = hasTitle ? bubbleText(v.title.substring(0, 50)) : '';
 
-        // ✅ EXACT same format as list.js
+            // ✅ Yahan HTML change kiya gaya hai taaki latest-card CSS apply ho sake
         html += `
-            <a href="video.html?v=${v.id}" class="related-video-link" data-video-id="${v.id}">
+            <a href="video.html?v=${v.id}" class="latest-card" data-video-id="${v.id}" style="text-decoration: none;">
                 <div class="thumb-container">
                     <img class="thumb-img" src="${thumbUrl}" alt="${hasTitle ? escapeHtml(v.title.substring(0, 50)) : escapeHtml(v.id)}" loading="lazy" onerror="this.src='https://via.placeholder.com/320x180?text=No+Thumb'">
                     ${previewHtml}
                     ${durationHtml}
                 </div>
-                <div class="video-title ${alignClass}">
-                    <span class="vid-id">${idDisplay}</span> ${titleDisplay}
+                <div class="latest-info">
+                    <div class="latest-id">${idDisplay} ${titleDisplay}</div>
+                    ${catHtml}
                 </div>
-                ${catHtml}
             </a>
         `;
     });
