@@ -1589,4 +1589,18 @@ img,
     padding-right: 4px;
 }
 /* Fix Title Height & Menu Button Alignment */
+.header-logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 6px 0; 
+}
+
+.main-logo {
+    height: 40px; /* Logo ki height - apne hisaab se kam-zyada kar lena */
+    width: auto;  
+    object-fit: contain;
+    border-radius: 8px; 
+    filter: drop-shadow(0 0 10px rgba(255, 102, 0, 0.4)); /* Halka sa orange glow */
+}
 
