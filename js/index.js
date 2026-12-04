@@ -1,5 +1,5 @@
 // ============================================================
-// INDEX.JS - FIXED (Bubble Text + Scroll/Page Save)
+// INDEX.JS - FINAL FIXED (URL History + Pagination + Scroll Restore)
 // ============================================================
 
 let allCategories = [];
@@ -26,7 +26,7 @@ function escapeHtml(str) {
     return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')).substring(0, 80);
 }
 
-// ========== BUBBLE TEXT - FIXED (Word-Level, NOT Letter-Level) ==========
+// ========== BUBBLE TEXT ==========
 function bubbleText(text) {
     if (!text) return '';
     const escaped = escapeHtml(text);
@@ -36,7 +36,7 @@ function bubbleText(text) {
     }).join(' ');
 }
 
-// ========== GENERATE VIDEO CARD (FIXED) ==========
+// ========== GENERATE VIDEO CARD ==========
 function generateVideoCard(video) {
     let categoriesHtml = '';
     if (video.categories && Array.isArray(video.categories) && video.categories.length) {
@@ -134,12 +134,12 @@ function handlePreviewTouchEnd(e) {
 }
 
 // ========== RENDER LATEST PAGE ==========
-function renderLatestPage(pageNum, scrollToTop = true) {
+function renderLatestPage(pageNum, scrollToTop = true, updateHistory = true) {
     const container = document.getElementById('latestDynamicGrid');
     if (!container) return;
     
     if (!allCategories.length) {
-        setTimeout(() => renderLatestPage(pageNum, scrollToTop), 200);
+        setTimeout(() => renderLatestPage(pageNum, scrollToTop, updateHistory), 200);
         return;
     }
     
@@ -154,6 +154,18 @@ function renderLatestPage(pageNum, scrollToTop = true) {
     if (pageNum < 1) pageNum = 1;
     if (pageNum > totalPages) pageNum = totalPages;
     latestCurrentPage = pageNum;
+
+    // 👇 URL UPDATE LOGIC (History API)
+    if (updateHistory) {
+        const url = new URL(window.location);
+        if (pageNum > 1) url.searchParams.set('page', pageNum);
+        else url.searchParams.delete('page'); // Page 1 par URL se 'page' hata do
+        
+        // Agar tab latest hai to URL me tab=latest mat dikhao, saaf URL rakho
+        if (currentTab === 'latest') url.searchParams.delete('tab');
+        
+        window.history.pushState({ tab: currentTab, page: pageNum }, '', url);
+    }
     
     const start = (pageNum - 1) * LATEST_PER_PAGE;
     const pageVideos = reversedVideos.slice(start, start + LATEST_PER_PAGE);
@@ -329,7 +341,8 @@ function loadTrendingVideos() {
             v.categories.forEach(catId => {
                 const cat = allCategories.find(c => c.id === catId);
                 const catName = cat ? cat.name : catId;
-                catHtml += `<span class="category-tag" onclick="event.stopPropagation(); goToCategory('${catId}')">${catName}</span>`;
+                // ✅ FIX: yahan event.preventDefault() add kiya
+                catHtml += `<span class="category-tag" onclick="event.preventDefault(); event.stopPropagation(); goToCategory('${catId}')">${catName}</span>`;
             });
             catHtml += `</div>`;
         }
@@ -363,7 +376,7 @@ function updateStatsBar() {
 }
 
 // ========== TAB SWITCHING ==========
-function switchTab(tabId) {
+function switchTab(tabId, updateHistory = true) {
     currentTab = tabId;
     document.querySelectorAll('.tab-btn').forEach(btn => {
         if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
@@ -372,9 +385,22 @@ function switchTab(tabId) {
     document.getElementById('latestPanel').classList.toggle('active-panel', tabId === 'latest');
     document.getElementById('categoriesPanel').classList.toggle('active-panel', tabId === 'categories');
     document.getElementById('trendingPanel').classList.toggle('active-panel', tabId === 'trending');
+    
+    // 👇 URL UPDATE LOGIC FOR TABS
+    if (updateHistory) {
+        const url = new URL(window.location);
+        if (tabId === 'latest') {
+            url.searchParams.delete('tab');
+        } else {
+            url.searchParams.set('tab', tabId);
+            url.searchParams.delete('page'); // Tab change hone par page reset
+        }
+        window.history.pushState({ tab: tabId, page: 1 }, '', url);
+    }
+
     updateStatsBar();
     if (tabId === 'latest' && reversedVideos.length && !document.getElementById('latestDynamicGrid').innerHTML) {
-        renderLatestPage(1, false);
+        renderLatestPage(1, false, false);
     }
     if (tabId === 'categories' && allCategories.length) {
         displayCategories(allCategories);
@@ -446,7 +472,6 @@ function handleTouchEnd(e) {
 }
 
 // ========== GLOBALS ==========
-// ✅ FIXED: Save scroll + page + tab state before navigating to video
 function goToVideo(id) { 
     const returnUrl = `index.html?tab=${currentTab}&page=${latestCurrentPage}&scroll=${window.scrollY}`;
     sessionStorage.setItem('returnUrl', returnUrl);
@@ -457,16 +482,7 @@ function goToCategory(id) {
     window.location.href = 'list.html?category=' + id; 
 }
 
-// ========== RESTORE SCROLL POSITION ==========
-function restoreScrollPosition() {
-    const scrollPos = sessionStorage.getItem('scrollPosition');
-    if (scrollPos) {
-        window.scrollTo(0, parseInt(scrollPos));
-        sessionStorage.removeItem('scrollPosition');
-    }
-}
-
-// ========== INIT ==========
+// ========== INIT & HISTORY POPSTATE ==========
 function initIndex() {
     if (typeof videos !== 'undefined' && videos && videos.length) {
         reversedVideos = [...videos].reverse();
@@ -475,20 +491,23 @@ function initIndex() {
         setupSearch();
         updateStatsBar();
         
-        // ✅ FIXED: URL params se tab/page/scroll restore karo
         const urlParams = new URLSearchParams(window.location.search);
         const tabParam = urlParams.get('tab') || 'latest';
         const pageParam = parseInt(urlParams.get('page')) || 1;
         const scrollParam = parseInt(urlParams.get('scroll')) || 0;
         
-        switchTab(tabParam);
+        // Initial Load pe history update nahi karni (false)
+        switchTab(tabParam, false);
         
         if (tabParam === 'latest') {
-            renderLatestPage(pageParam, false);
+            renderLatestPage(pageParam, false, false);
         }
         
+        // Scroll Restore
         if (scrollParam > 0) {
-            setTimeout(() => window.scrollTo(0, scrollParam), 300);
+            setTimeout(() => window.scrollTo(0, scrollParam), 400);
+        } else {
+            restoreScrollPosition();
         }
         
         document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -496,11 +515,30 @@ function initIndex() {
         });
         document.addEventListener('touchstart', handleTouchStart, { passive: true });
         document.addEventListener('touchend', handleTouchEnd, { passive: true });
-        restoreScrollPosition();
+
     } else {
         setTimeout(initIndex, 500);
     }
 }
+
+// 👇 NAYA: Browser ka Back/Forward button dabane par sahi page khule
+window.addEventListener('popstate', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tabParam = urlParams.get('tab') || 'latest';
+    const pageParam = parseInt(urlParams.get('page')) || 1;
+
+    // Tab Switch without updating history
+    switchTab(tabParam, false);
+
+    // Render Page without updating history
+    if (tabParam === 'latest') {
+        renderLatestPage(pageParam, false, false);
+    } else if (tabParam === 'categories') {
+        displayCategories(allCategories);
+    } else if (tabParam === 'trending') {
+        loadTrendingVideos();
+    }
+});
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initIndex);
