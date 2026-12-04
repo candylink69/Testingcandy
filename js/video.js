@@ -51,7 +51,7 @@ function generateCategoryButtons(categoryIds) {
     categoryIds.forEach(catId => {
         const cat = allCategories.find(c => c.id === catId);
         const catName = cat ? cat.name : catId;
-        html += `<span class="category-tag" onclick="event.stopPropagation(); goToCategory('${catId}')">${catName}</span>`;
+        html += `<span class="category-tag" onclick="event.preventDefault(); event.stopPropagation(); goToCategory('${catId}')">${catName}</span>`;
     });
     html += `</div>`;
     return html;
