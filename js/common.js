@@ -72,6 +72,17 @@ function toggleGifSubmenu(e) {
     if (arrow) arrow.textContent = isOpen ? '▾' : '▴';
 }
 
+// ========== CATEGORIES SUBMENU TOGGLE (NEW) ==========
+function toggleCategorySubmenu(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    const sub = document.getElementById('categorySubmenu');
+    const arrow = document.getElementById('categorySubmenuArrow');
+    if (!sub) return;
+    const isOpen = sub.style.display !== 'none';
+    sub.style.display = isOpen ? 'none' : 'block';
+    if (arrow) arrow.textContent = isOpen ? '▾' : '▴';
+}
+
 // ========== LOAD SIDE MENU ==========
 function loadSideMenu() {
     const menuHTML = `
@@ -86,31 +97,36 @@ function loadSideMenu() {
             </div>
             <ul id="menuNav">
                 <li><a href="${basePath}index.html" class="menu-link" data-page="index">🏠 Home</a></li>
-                <li><a href="${basePath}index.html?tab=latest" onclick="goToTab('latest'); return false;" class="menu-link" data-page="latest">🔥 Latest</a></li>
                 <li><a href="${basePath}index.html?tab=categories" onclick="goToTab('categories'); return false;" class="menu-link" data-page="categories">📂 Categories</a></li>
                 <li><a href="${basePath}index.html?tab=trending" onclick="goToTab('trending'); return false;" class="menu-link" data-page="trending">⚡ Trending</a></li>
-                <li><a href="${basePath}list.html" class="menu-link" data-page="list">📋 All Videos</a></li>
 
                 <li class="menu-has-submenu">
-                    <a href="${basePath}gifs/" class="menu-link" data-page="gifs"
-                       onclick="toggleGifSubmenu(event); return false;"
-                       style="display:flex;justify-content:space-between;align-items:center;">
+                    <a href="#" class="menu-link" onclick="toggleGifSubmenu(event); return false;">
                         <span>🎞️ GIFs</span>
-                        <span id="gifSubmenuArrow">▾</span>
+                        <span id="gifSubmenuArrow" class="submenu-arrow">▾</span>
                     </a>
                     <ul id="gifSubmenu" class="menu-submenu" style="display:none;">
                         <li><a href="${basePath}gifs/" class="menu-link">🏠 GIFs Home</a></li>
                         <li><a href="${basePath}gifs/?type=captioned" class="menu-link">💬 Caption GIFs</a></li>
                         <li><a href="${basePath}gifs/?type=normal" class="menu-link">🖼️ Normal GIFs</a></li>
                         <li class="submenu-heading">📁 Caption Categories</li>
-                        <li id="gifCaptionedCats"><span class="submenu-loading">Loading...</span></li>
+                        <li id="gifCaptionedCats" class="menu-submenu-list"></li>
                         <li class="submenu-heading">📁 Normal Categories</li>
-                        <li id="gifNormalCats"><span class="submenu-loading">Loading...</span></li>
+                        <li id="gifNormalCats" class="menu-submenu-list"></li>
+                    </ul>
+                </li>
+
+                <li class="menu-has-submenu">
+                    <a href="#" class="menu-link" onclick="toggleCategorySubmenu(event); return false;">
+                        <span>📁 ALL CATEGORIES</span>
+                        <span id="categorySubmenuArrow" class="submenu-arrow">▾</span>
+                    </a>
+                    <ul id="categorySubmenu" class="menu-submenu" style="display:none;">
+                        <li id="menuCategoryList" class="menu-grid-2col"></li>
                     </ul>
                 </li>
             </ul>
-            <div id="menuCategoryHeading">📁 ALL CATEGORIES</div>
-            <ul id="menuCategoryList"></ul>
+            
             <div id="menuSocial" style="justify-content: center;">
                 <a href="https://t.me/candylink6" target="_blank" class="social-icon telegram" aria-label="Join our Telegram channel"><i class="fab fa-telegram-plane"></i></a>
             </div>
@@ -122,6 +138,7 @@ function loadSideMenu() {
         menuContainer.innerHTML = menuHTML;
     }
 
+    // Video Categories Load (2 Column me)
     fetch(basePath + 'data/categories.json')
         .then(response => response.json())
         .then(categories => {
@@ -129,16 +146,16 @@ function loadSideMenu() {
             if (!list) return;
             list.innerHTML = '';
             categories.forEach(cat => {
-                const li = document.createElement('li');
-                li.innerHTML = `<a href="${basePath}list.html?category=${cat.id}" class="menu-link">▶ ${cat.name}</a>`;
-                list.appendChild(li);
+                // <li> ki jagah direct <a> use kiya hai grid ke liye
+                list.innerHTML += `<a href="${basePath}list.html?category=${cat.id}" class="menu-link">▶ ${cat.name}</a>`;
             });
         })
         .catch(err => {
             const list = document.getElementById('menuCategoryList');
-            if (list) list.innerHTML = '<li style="color:#888; padding:10px;">⚠️Categories are not loading</li>';
+            if (list) list.innerHTML = '<span style="color:#888; padding:10px;">⚠️ Error loading</span>';
         });
 
+    // GIFs Categories Load
     fetch(basePath + 'gifs/categories.json')
         .then(r => r.ok ? r.json() : { captioned: [], normal: [] })
         .then(cats => {
@@ -150,7 +167,7 @@ function loadSideMenu() {
         .catch(() => {});
 
     highlightActiveMenu();
-}
+            }
 
 // ========== ACTIVE LINK HIGHLIGHT ==========
 function highlightActiveMenu() {
