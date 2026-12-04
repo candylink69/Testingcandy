@@ -1287,7 +1287,7 @@ img,
 
 #menuToggleBtn {
     position: fixed;
-    top: 6px;
+    top: 10px;
     left: 14px;
     z-index: 10000;
     font-size: 24px;
@@ -1295,7 +1295,7 @@ img,
     cursor: pointer;
     background: rgba(0, 0, 0, 0.5);
     padding: 2px 12px;
-    border-radius: 6px;
+    border-radius: 10px;
     border: 1px solid #ff6600;
     user-select: none;
     line-height: 1.3;
