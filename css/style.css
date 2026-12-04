@@ -196,6 +196,20 @@ img,
     font-weight: bold;
     font-size: 12px;
 }
+/* --- Swipe Indicator --- */
+.swipe-indicator {
+    color: #cccccc;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin: 0px 0 0px 0;
+    opacity: 1;
+    animation: pulseSwipe 2s ease-in-out infinite;
+}
+
+@keyframes pulseSwipe {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+}
 
 /* ============================================================
    🔵 PART 3: INDEX.HTML EXCLUSIVE STYLES
@@ -1264,21 +1278,6 @@ img,
     color: #666;
     font-size: 13px;
     letter-spacing: 1px;
-}
-
-/* --- Swipe Indicator --- */
-.swipe-indicator {
-    color: #cccccc;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin: 4px 0 0px 0;
-    opacity: 1;
-    animation: pulseSwipe 2s ease-in-out infinite;
-}
-
-@keyframes pulseSwipe {
-    0%, 100% { opacity: 0.75; }
-    50% { opacity: 1; }
 }
 
 /* ============================================================
