@@ -69,6 +69,16 @@ img,
     100% { opacity: 1; }
 }
 
+/* Box ke andar wale logo ki styling */
+.header-inline-logo {
+    height: 28px; /* Logo ki height, text ke hisaab se */
+    width: 28px;
+    vertical-align: middle; /* Text ke beech me align karne ke liye */
+    margin-right: 6px; /* Text aur logo ke beech gap */
+    border-radius: 6px; /* Halka sa gol kona */
+    margin-top: -4px; /* Agar thoda upar lage toh adjust karne ke liye */
+}
+
 /* --- Social Icons --- */
 .social-text {
     font-size: 10px;
@@ -1589,18 +1599,3 @@ img,
     padding-right: 4px;
 }
 /* Fix Title Height & Menu Button Alignment */
-.header-logo-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 6px 0; 
-}
-
-.main-logo {
-    height: 40px; /* Logo ki height - apne hisaab se kam-zyada kar lena */
-    width: auto;  
-    object-fit: contain;
-    border-radius: 8px; 
-    filter: drop-shadow(0 0 10px rgba(255, 102, 0, 0.4)); /* Halka sa orange glow */
-}
-
