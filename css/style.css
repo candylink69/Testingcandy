@@ -441,6 +441,12 @@ img,
     display: flex;
     flex-direction: column;
 }
+a.latest-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+}
 
 .latest-card:hover {
     border-color: #ff6600;
