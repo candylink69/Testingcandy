@@ -1337,15 +1337,26 @@ img,
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 15px 15px;
+    padding: 0 15px 15px 65px; /* Left se 65px gap diya taaki ☰ button ke niche na aaye */
     border-bottom: 1px solid #333;
     margin-bottom: 15px;
 }
 
 .menu-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Logo image aur text ke beech ka gap */
     font-size: 20px;
     font-weight: bold;
     color: #ff9900;
+}
+
+/* Naya add kiya hai logo image ke liye */
+.menu-logo-img {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    object-fit: contain;
 }
 
 .menu-close {
