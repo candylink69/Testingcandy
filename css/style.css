@@ -1493,7 +1493,66 @@ img,
     height: 36px;
     font-size: 20px;
 }
+/* Nested Submenu (Caption/Normal Categories) */
+.submenu-heading-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px 8px 30px;
+    color: #ff6600;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
 
+.submenu-heading-toggle:hover {
+    background: rgba(255, 102, 0, 0.1);
+}
+
+.nested-submenu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.nested-submenu .menu-link {
+    padding: 8px 20px 8px 50px !important; /* Andar waali list ko aur right kiya */
+    font-size: 13px !important;
+    color: #888 !important;
+}
+
+.nested-submenu .menu-link:hover {
+    color: #fff !important;
+    background: rgba(255, 51, 0, 0.08) !important;
+}
+
+/* Menu me Sections ko alag karne ke liye ek patli line */
+.menu-divider {
+    height: 1px;
+    background: #333;
+    margin: 10px 20px;
+}
+
+/* Naye Links (Contact, VIP, Legal) ke liye */
+.menu-extra-links {
+    padding: 0 20px;
+}
+
+.menu-extra-links a {
+    display: block;
+    color: #888;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 0;
+    transition: 0.2s;
+}
+
+.menu-extra-links a:hover {
+    color: #ff9900;
+}
 /* ============================================================
    🟢 PART 8: MEDIA QUERIES (Responsive)
    ============================================================ */
