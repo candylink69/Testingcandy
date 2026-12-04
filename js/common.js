@@ -177,7 +177,13 @@ function highlightActiveMenu() {
 function loadHeader() {
     const container = document.getElementById('headerContainer');
     if (!container) return;
-    container.innerHTML = `<div class="title">🔥 CandyLink69 🔥</div>`;
+    
+    // Logo image ka path (basePath ka use kiya hai taaki testing aur live dono jagah chale)
+    container.innerHTML = `
+        <div class="header-logo-container">
+            <img src="${basePath}icons/android-chrome-192x192.png" alt="CandyLink69" class="main-logo">
+        </div>
+    `;
 }
 
 // ========== LOAD SOCIAL (Sirf Telegram Line) ==========
