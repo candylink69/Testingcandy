@@ -178,10 +178,11 @@ function loadHeader() {
     const container = document.getElementById('headerContainer');
     if (!container) return;
     
-    // Logo image ka path (basePath ka use kiya hai taaki testing aur live dono jagah chale)
+    // Purana box waisa hi rakha hai, bas andar Logo aur Text daal diya hai
     container.innerHTML = `
-        <div class="header-logo-container">
-            <img src="${basePath}icons/android-chrome-192x192.png" alt="CandyLink69" class="main-logo">
+        <div class="title">
+            <img src="${basePath}icons/android-chrome-192x192.png" class="header-inline-logo" alt="Logo"> 
+            CandyLink69
         </div>
     `;
 }
