@@ -78,7 +78,10 @@ function loadSideMenu() {
         <div id="menuOverlay" onclick="closeMenu()"></div>
         <div id="menuDrawer">
             <div id="menuHeader">
-                <span class="menu-logo">🍬 CandyLink69</span>
+                <span class="menu-logo">
+                <img src="${basePath}icons/android-chrome-192x192.png" class="menu-logo-img" alt="Logo" onerror="this.style.display='none'"> 
+                CandyLink69
+                </span>
                 <span class="menu-close" onclick="closeMenu()">✕</span>
             </div>
             <ul id="menuNav">
