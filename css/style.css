@@ -1285,12 +1285,13 @@ img,
    🔴 PART 7: SIDE MENU (Sliding Drawer)
    ============================================================ */
 
+/* ============ MENU TOGGLE BUTTON ============ */
 #menuToggleBtn {
     position: fixed;
     top: 12px;
     left: 13px;
     z-index: 10000;
-    width: 38px;          /* Square banane ke liye */
+    width: 38px;
     height: 38px;
     display: flex;
     align-items: center;
@@ -1306,6 +1307,7 @@ img,
     padding: 0;
 }
 
+/* ============ MENU OVERLAY & DRAWER ============ */
 #menuOverlay {
     display: none;
     position: fixed;
@@ -1338,11 +1340,12 @@ img,
     transform: translateX(0);
 }
 
+/* ============ MENU HEADER (Logo & Close) ============ */
 #menuHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 15px 15px 65px; /* Left se 65px gap diya taaki ☰ button ke niche na aaye */
+    padding: 0 15px 15px 65px; /* Left se 65px gap taaki ☰ button se overlap na ho */
     border-bottom: 1px solid #333;
     margin-bottom: 15px;
 }
@@ -1350,13 +1353,12 @@ img,
 .menu-logo {
     display: flex;
     align-items: center;
-    gap: 8px; /* Logo image aur text ke beech ka gap */
+    gap: 8px; 
     font-size: 20px;
     font-weight: bold;
     color: #ff9900;
 }
 
-/* Naya add kiya hai logo image ke liye */
 .menu-logo-img {
     width: 28px;
     height: 28px;
@@ -1375,6 +1377,7 @@ img,
     color: #ff3300;
 }
 
+/* ============ MAIN NAVIGATION (Left Aligned) ============ */
 #menuNav {
     list-style: none;
     padding: 0;
@@ -1386,8 +1389,9 @@ img,
 }
 
 #menuNav .menu-link {
-    display: block;
-    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    padding: 12px 20px 12px 25px; /* Left side me align karne ke liye 25px padding */
     color: #ccc;
     text-decoration: none;
     font-size: 16px;
@@ -1395,61 +1399,91 @@ img,
     transition: 0.2s;
 }
 
-#menuNav .menu-link:hover {
+#menuNav .menu-link:hover,
+#menuNav .menu-link.active-link {
     background: rgba(255, 51, 0, 0.1);
     color: #fff;
     border-left-color: #ff6600;
 }
 
-#menuNav .menu-link.active-link {
-    color: #ff9900;
-    border-left-color: #ff9900;
-    background: rgba(255, 153, 0, 0.05);
+/* Arrow ko ekdum right corner me push karne ke liye */
+.submenu-arrow {
+    margin-left: auto; 
+    font-size: 12px;
+    opacity: 0.7;
+    padding-right: 4px;
 }
 
-#menuCategoryHeading {
-    color: #ff6600;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 10px 20px;
-    border-top: 1px solid #333;
-    margin-top: 10px;
-    letter-spacing: 1px;
-}
-
-#menuCategoryList {
+/* ============ SUBMENUS (GIFs & Categories) ============ */
+.menu-submenu {
     list-style: none;
     padding: 0;
-    margin: 0 0 20px 0;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.35);
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
 }
 
-#menuCategoryList li {
-    padding: 0;
-}
-
-#menuCategoryList .menu-link {
+.menu-submenu .menu-link {
     display: block;
-    padding: 8px 20px;
-    color: #aaa;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.2s;
-    border-left: 3px solid transparent;
+    padding: 9px 20px 9px 40px !important; /* Submenu items ko thoda aur right kiya */
+    font-size: 14px !important;
+    color: #aaa !important;
+    border-left: 3px solid transparent !important;
 }
 
-#menuCategoryList .menu-link:hover {
-    background: rgba(255, 51, 0, 0.05);
-    color: #fff;
-    border-left-color: #ff6600;
+.menu-submenu .menu-link:hover {
+    color: #fff !important;
+    border-left-color: #ff6600 !important;
+    background: rgba(255, 51, 0, 0.08) !important;
 }
 
+.menu-submenu .submenu-heading {
+    display: block;
+    color: #ff6600;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 10px 20px 4px 30px;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+.menu-submenu .submenu-loading {
+    display: block;
+    color: #666;
+    padding: 6px 20px 6px 40px;
+    font-size: 12px;
+}
+
+/* ============ 2-COLUMN GRID FOR ALL CATEGORIES ============ */
+.menu-grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Barabar column */
+    gap: 2px;
+    padding: 10px 15px 10px 20px !important;
+}
+
+.menu-grid-2col .menu-link {
+    padding: 8px 5px !important;
+    font-size: 13px !important;
+    text-align: left !important;
+    border-left: none !important;
+    border-radius: 4px;
+}
+
+.menu-grid-2col .menu-link:hover {
+    background: rgba(255, 51, 0, 0.15) !important;
+    border-left: none !important;
+}
+
+/* ============ SOCIAL ICONS AT BOTTOM ============ */
 #menuSocial {
     display: flex;
     justify-content: center;
     gap: 20px;
     padding: 15px 0;
     border-top: 1px solid #333;
-    margin-top: 10px;
+    margin-top: 20px;
     position: relative;
     z-index: 10001;
 }
@@ -1551,44 +1585,3 @@ img,
 #accept-age {
     background: #c4003f !important;
 }
-
-/* ============ GIFs Submenu (added for gifs section) ============ */
-.menu-submenu {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    background: rgba(0,0,0,0.35);
-    border-top: 1px solid #222;
-    border-bottom: 1px solid #222;
-}
-.menu-submenu .menu-link {
-    padding: 9px 20px 9px 34px !important;
-    font-size: 14px !important;
-    color: #aaa !important;
-    border-left: 3px solid transparent !important;
-}
-.menu-submenu .menu-link:hover {
-    color: #fff !important;
-    border-left-color: #ff6600 !important;
-    background: rgba(255,51,0,0.08) !important;
-}
-.menu-submenu .submenu-heading {
-    color: #ff6600;
-    font-size: 11px;
-    font-weight: bold;
-    padding: 10px 20px 4px 22px;
-    letter-spacing: 1px;
-    opacity: 0.85;
-}
-.menu-submenu .submenu-loading {
-    display: block;
-    color: #666;
-    padding: 6px 20px 6px 34px;
-    font-size: 12px;
-}
-#gifSubmenuArrow {
-    font-size: 12px;
-    opacity: 0.7;
-    padding-right: 4px;
-}
-/* Fix Title Height & Menu Button Alignment */
