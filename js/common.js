@@ -261,8 +261,10 @@ function loadSearchBar() {
 }
 
 // ========== SEARCH LOGIC ==========
+// ========== SEARCH LOGIC (For Videos) ==========
 function setupSearchLogic() {
-    if (isGifsPage) return;
+    if (isGifsPage) return; // GIFs page pe ye video search nahi chalega
+
     const searchInput = document.getElementById('searchInput');
     const searchResults = document.getElementById('searchResults');
     if (!searchInput) return;
@@ -270,31 +272,43 @@ function setupSearchLogic() {
     searchInput.addEventListener('input', function() {
         const query = this.value.toLowerCase().trim();
         if (query.length < 2) { searchResults.style.display = 'none'; return; }
+        
         if (typeof videos === 'undefined' || !videos.length) {
             searchResults.innerHTML = '<div style="padding:15px;color:#888;">Loading...</div>';
             searchResults.style.display = 'block';
             return;
         }
+
+        // Video ko ID, Title aur Category se filter karna
         const filtered = videos.filter(v => 
             v.id.toLowerCase().includes(query) || 
             (v.title && v.title.toLowerCase().includes(query)) || 
             (v.categories && v.categories.some(c => c.toLowerCase().includes(query)))
         );
+
         if (filtered.length === 0) {
             searchResults.innerHTML = '<div style="padding:15px;color:#888;">No videos found</div>';
             searchResults.style.display = 'block';
             return;
         }
+
+        // Highlight Function (Jo word type kiya wo yellow hoga)
+        const highlight = (text) => {
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<span style="color:#ffcc00; font-weight:bold;">$1</span>');
+        };
+        
         let html = '';
         filtered.slice(0, 10).forEach(v => {
             html += `<div class="search-result-item" onclick="goToVideo('${v.id}')">
-                <div class="search-video-id">${v.id}</div>
-                ${v.title ? `<div class="search-video-title" style="color:#ccc;font-size:12px;">${v.title.substring(0, 50)}</div>` : ''}
+                <div class="search-video-id">${highlight(v.id)}</div>
+                ${v.title ? `<div class="search-video-title" style="color:#ccc;font-size:12px;">${highlight(v.title.substring(0, 50))}</div>` : ''}
             </div>`;
         });
         searchResults.innerHTML = html;
         searchResults.style.display = 'block';
     });
+    
     document.addEventListener('click', function(e) {
         const container = document.querySelector('.search-container');
         if (container && !container.contains(e.target)) {
