@@ -84,7 +84,7 @@ body { padding-bottom: 20px; }
 /* Row 2: Full Video & Toggle */
 .view-bottom-actions {
     display: flex;
-    justify-content: space-between; /* Space evenly */
+    justify-content: space-between;
     align-items: center;
     margin-top: 10px;
     padding: 0 5px;
@@ -123,4 +123,4 @@ body { padding-bottom: 20px; }
 @media (max-width: 400px) {
     .section-ctrl-left, .section-ctrl-right { font-size: 10px; }
     .section-header-row { gap: 6px; padding: 0 10px; }
-                                                                                                                                                                                                                                                                     }
+}
