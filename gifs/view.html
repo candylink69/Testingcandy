@@ -20,32 +20,35 @@
         <div class="view-top-bar">
             <a href="index.html" onclick="goBackToGifs(event)" class="back-btn">← Back to GIFs</a>
             <a href="../index.html" class="back-btn">🏠 Main Site</a>
-        </div>
+</div>
 
         <div class="view-gif-sticky" id="viewGifSticky"></div>
 
-        <!-- 🔥 NAYA: DEPTH BOX (Jisme Tags, Download, Full Video, Toggle sab hain) -->
+        <!-- 🔥 NAYA: Title yahan add kiya hai (Jo delete ho gaya tha) -->
+        <div class="view-title" id="viewTitle" style="text-align:center; font-size:18px; font-weight:bold; color:#fff; margin:15px 0 10px;"></div>
+
+        <!-- 🔥 DEPTH BOX (Tags, Download, Full Video, Toggle) -->
         <div class="action-depth-box">
             
             <!-- Row 1: Tags (Left) + Size & Download (Right) -->
             <div class="view-action-row">
                 <div class="view-tags-container" id="viewTags"></div>
                 <div class="view-download-area">
-                    <span class="view-size-text" id="viewSize">...</span>
+                    <span class="view-size-text" id="viewSize"></span>
                     <button class="view-download-btn" id="downloadBtn" onclick="downloadCurrentGif()">Download</button>
                 </div>
             </div>
 
             <!-- Row 2: Full Video (Left) + Toggle Caption (Right) -->
             <div class="view-bottom-actions">
-                <!-- Full Video Button (Hidden by default) -->
+                <!-- Full Video Button -->
                 <div id="fullVideoContainer" style="display: none;">
                     <a id="fullVideoBtn" href="#" class="watch-full-btn">
                         <i class="fas fa-play-circle"></i> GIFs Full Video
                     </a>
                 </div>
 
-                <!-- Toggle Button (Hidden by default) -->
+                <!-- Toggle Button -->
                 <div id="toggleCaptionWrapper" style="display:none; align-items: center; gap: 8px;">
                     <span style="color: #ccc; font-size: 12px;">Remove Caption</span>
                     <div class="toggle-switch" id="captionToggle" onclick="toggleCaption()">
