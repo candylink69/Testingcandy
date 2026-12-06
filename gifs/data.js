@@ -5,7 +5,8 @@ const gifsData = [
         url1: 'https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif',
         title1: 'Funky cat dance',
         url2: 'https://media.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif',
-        title2: 'Aesthetic cat (No Text)'
+        title2: 'Aesthetic cat (No Text)',
+        full: 'video.html?v=V001'
     },
     {
         id: 'g002',
