@@ -24,7 +24,11 @@ async function loadSize(url) {
     const el = document.getElementById('viewSize');
     if (!el) return;
     el.textContent = '...';
-    try { const res = await fetch(url, { method: 'HEAD' }); el.textContent = formatSize(parseInt(res.headers.get('Content-Length'))); } catch (e) { el.textContent = '—'; }
+    try { 
+        const res = await fetch(url, { method: 'HEAD' }); 
+        const len = res.headers.get('Content-Length');
+        el.textContent = len ? formatSize(parseInt(len)) : '—'; 
+    } catch (e) { el.textContent = '—'; }
 }
 function renderStickyGif(url, title) {
     const box = document.getElementById('viewGifSticky');
@@ -37,7 +41,7 @@ function renderCategories(gif, type) {
     const box = document.getElementById('viewTags');
     if (!box) return;
     const typeCats = (gif.categories || []).filter(c => c.startsWith(type === 'captioned' ? 'c-' : 'n-'));
-    if (!typeCats.length) { box.innerHTML = ''; return; }
+    if (!typeCats.length) { box.innerHTML = '<span style="color:#888;font-size:12px;">No tags</span>'; return; }
     box.innerHTML = '<span style="color:#ff9900;font-weight:bold;font-size:13px;margin-right:4px;">Tag:</span>' +
         typeCats.map(cid => `<span class="category-tag" onclick="window.location.href='index.html?type=${type}&category=${cid}&tab=categories'" style="cursor:pointer;">${escapeHtml(getCategoryName(type, cid))}</span>`).join('');
 }
@@ -63,20 +67,15 @@ function renderRelated(gif, type) {
         if (img.complete && img.naturalWidth) apply(); else img.addEventListener('load', apply, { once: true });
     });
 }
-
 function toggleCaption() {
     if (!currentGif || !currentGif.url2) return;
     currentVersion = currentVersion === 'captioned' ? 'normal' : 'captioned';
-    
     const toggle = document.getElementById('captionToggle');
     toggle.classList.toggle('active', currentVersion === 'normal');
-    // Toggle wrapper ab kabhi gayab nahi hoga
-    
     const stickyBox = document.getElementById('viewGifSticky');
     const titleEl = document.getElementById('viewTitle');
     const newUrl = currentVersion === 'captioned' ? currentGif.url1 : currentGif.url2;
     const newTitle = currentVersion === 'captioned' ? (currentGif.title1 || currentGif.id) : (currentGif.title2 || currentGif.id);
-    
     const url = new URL(window.location); url.searchParams.set('from', currentVersion); window.history.replaceState({}, '', url);
     stickyBox.style.opacity = '0';
     setTimeout(() => {
@@ -105,6 +104,7 @@ function goBackToGifs(e) {
     sessionStorage.removeItem('gifsReturnUrl');
     window.location.href = url;
 }
+
 async function initView() {
     await loadCategories();
     const params = new URLSearchParams(window.location.search);
@@ -112,36 +112,37 @@ async function initView() {
     if (!id) return;
     currentGif = gifsData.find(g => g.id === id);
     if (!currentGif) { document.getElementById('viewTitle').textContent = '❌ GIF not found'; return; }
+    
     currentVersion = params.get('from') === 'normal' ? 'normal' : 'captioned';
     if (currentVersion === 'normal' && !currentGif.url2) currentVersion = 'captioned';
+    
     const initialUrl = currentVersion === 'captioned' ? currentGif.url1 : currentGif.url2;
     const initialTitle = currentVersion === 'captioned' ? (currentGif.title1 || currentGif.id) : (currentGif.title2 || currentGif.id);
+    
     document.title = `${initialTitle} - CandyLink69 GIFs`;
     renderStickyGif(initialUrl, initialTitle);
     document.getElementById('viewTitle').textContent = initialTitle;
-    renderCategories(currentGif, currentVersion); loadSize(initialUrl); renderRelated(currentGif, currentVersion);
+    renderCategories(currentGif, currentVersion);
+    loadSize(initialUrl);
+    renderRelated(currentGif, currentVersion);
 
     // 🔥 Full Video Button Logic
-if (currentGif.full) {
-    const fullBtnContainer = document.getElementById('fullVideoContainer');
-    const fullBtn = document.getElementById('fullVideoBtn');
-    
-    // Path set karo (../ lagao taaki gifs folder se bahar nikal sake)
-    // Agar URL already http se shuru ho raha hai to direct use karo
-    if (currentGif.full.startsWith('http')) {
-        fullBtn.href = currentGif.full;
+    if (currentGif.full) {
+        const fullBtnContainer = document.getElementById('fullVideoContainer');
+        const fullBtn = document.getElementById('fullVideoBtn');
+        if (currentGif.full.startsWith('http')) {
+            fullBtn.href = currentGif.full;
+        } else {
+            fullBtn.href = `../${currentGif.full}`; 
+        }
+        fullBtnContainer.style.display = 'block';
     } else {
-        fullBtn.href = `../${currentGif.full}`; 
+        document.getElementById('fullVideoContainer').style.display = 'none';
     }
-    
-    fullBtnContainer.style.display = 'block';
-} else {
-    document.getElementById('fullVideoContainer').style.display = 'none';
-}
     
     // Show toggle if url2 exists
     if (currentGif.url2) {
-        document.getElementById('toggleCaptionWrapper').style.display = 'block';
+        document.getElementById('toggleCaptionWrapper').style.display = 'flex'; // FIXED: flex instead of block
         if (currentVersion === 'normal') document.getElementById('captionToggle').classList.add('active');
     } else {
         document.getElementById('toggleCaptionWrapper').style.display = 'none';
