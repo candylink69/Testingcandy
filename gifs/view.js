@@ -1,9 +1,9 @@
 // ============================================================
-// VIEW.JS - Single GIF Page (Toggle & Tags Fix)
+// VIEW.JS - Single GIF Page
 // ============================================================
 
 let currentGif = null;
-let currentVersion = 'captioned'; // 'captioned' ya 'normal'
+let currentVersion = 'captioned';
 let allGifCategories = { captioned: [], normal: [] };
 
 function escapeHtml(str) {
@@ -39,27 +39,20 @@ async function loadSize(url) {
         const res = await fetch(url, { method: 'HEAD' });
         const len = parseInt(res.headers.get('Content-Length'));
         el.textContent = formatSize(len);
-    } catch (e) {
-        el.textContent = '—';
-    }
+    } catch (e) { el.textContent = '—'; }
 }
 
 function renderStickyGif(url, title) {
     const box = document.getElementById('viewGifSticky');
     if (!box) return;
     const isVideo = /\.(mp4|webm)(\?|$)/i.test(url);
-    if (isVideo) {
-        box.innerHTML = `<video src="${escapeHtml(url)}" autoplay loop muted playsinline controls></video>`;
-    } else {
-        box.innerHTML = `<img src="${escapeHtml(url)}" alt="${escapeHtml(title)}">`;
-    }
+    if (isVideo) box.innerHTML = `<video src="${escapeHtml(url)}" autoplay loop muted playsinline controls></video>`;
+    else box.innerHTML = `<img src="${escapeHtml(url)}" alt="${escapeHtml(title)}">`;
 }
 
-// Tags render (Clickable - Category page pe le jayega)
 function renderCategories(gif, type) {
-    const box = document.getElementById('viewTags'); // HTML me id viewTags honi chahiye
+    const box = document.getElementById('viewTags');
     if (!box) return;
-    
     const typeCats = (gif.categories || []).filter(c => c.startsWith(type === 'captioned' ? 'c-' : 'n-'));
     if (!typeCats.length) { box.innerHTML = ''; return; }
     
@@ -74,10 +67,8 @@ function renderRelated(gif, type) {
     const grid = document.getElementById('viewRelatedGrid');
     if (!grid) return;
 
-    // Sirf same type wale gifs ko filter karo
     let pool = gifsData.filter(g => g.id !== gif.id && g[type === 'captioned' ? 'url1' : 'url2']);
     
-    // Categories match karne walon ko upar laao
     pool.sort((a, b) => {
         const aMatch = (a.categories || []).filter(c => (gif.categories || []).includes(c)).length;
         const bMatch = (b.categories || []).filter(c => (gif.categories || []).includes(c)).length;
@@ -86,10 +77,7 @@ function renderRelated(gif, type) {
     
     const related = pool.slice(0, 20);
 
-    if (!related.length) {
-        grid.innerHTML = '<p class="no-gifs-msg">No related GIFs.</p>';
-        return;
-    }
+    if (!related.length) { grid.innerHTML = '<p class="no-gifs-msg">No related GIFs.</p>'; return; }
 
     grid.innerHTML = related.map(g => {
         const url = g[type === 'captioned' ? 'url1' : 'url2'];
@@ -118,7 +106,6 @@ function renderRelated(gif, type) {
     });
 }
 
-// 🔥 Toggle Logic (Caption <-> Normal smooth switch)
 function toggleCaption() {
     if (!currentGif || !currentGif.url2) return;
     currentVersion = currentVersion === 'captioned' ? 'normal' : 'captioned';
@@ -128,16 +115,13 @@ function toggleCaption() {
     const titleEl = document.getElementById('viewTitle');
 
     toggle.classList.toggle('active', currentVersion === 'normal');
-
     const newUrl = currentVersion === 'captioned' ? currentGif.url1 : currentGif.url2;
     const newTitle = currentVersion === 'captioned' ? (currentGif.title1 || currentGif.id) : (currentGif.title2 || currentGif.id);
 
-    // URL update (Bina reload)
     const url = new URL(window.location);
     url.searchParams.set('from', currentVersion);
     window.history.replaceState({}, '', url);
 
-    // Smooth Fade
     stickyBox.style.opacity = '0';
     setTimeout(() => {
         renderStickyGif(newUrl, newTitle);
@@ -167,33 +151,22 @@ async function downloadCurrentGif() {
         const ext = (url.match(/\.(gif|mp4|webm)(\?|$)/i) || [,'gif'])[1];
         a.href = objectUrl;
         a.download = `${currentGif.id}-${(title || 'gif').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        document.body.appendChild(a); a.click(); a.remove();
         URL.revokeObjectURL(objectUrl);
         btn.textContent = '✅ Done';
     } catch (e) { btn.textContent = '❌ Fail'; }
     setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 2000);
 }
 
-function goBackToGifs(e) {
-    if (e) e.preventDefault();
-    const url = sessionStorage.getItem('gifsReturnUrl') || 'index.html';
-    sessionStorage.removeItem('gifsReturnUrl');
-    window.location.href = url;
-}
-
 async function initView() {
     await loadCategories();
-
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
-    if (!id) { document.getElementById('viewTitle').textContent = '❌ GIF not found'; return; }
+    if (!id) return;
 
     currentGif = gifsData.find(g => g.id === id);
     if (!currentGif) { document.getElementById('viewTitle').textContent = '❌ GIF not found'; return; }
 
-    // Type detect
     currentVersion = params.get('from') === 'normal' ? 'normal' : 'captioned';
     if (currentVersion === 'normal' && !currentGif.url2) currentVersion = 'captioned';
 
@@ -201,21 +174,15 @@ async function initView() {
     const initialTitle = currentVersion === 'captioned' ? (currentGif.title1 || currentGif.id) : (currentGif.title2 || currentGif.id);
 
     document.title = `${initialTitle} - CandyLink69 GIFs`;
-    const canonical = document.getElementById('dynamicCanonical');
-    if (canonical) canonical.href = `https://candylink69.com/gifs/view.html?id=${encodeURIComponent(id)}`;
-
     renderStickyGif(initialUrl, initialTitle);
     document.getElementById('viewTitle').textContent = initialTitle;
     renderCategories(currentGif, currentVersion);
     loadSize(initialUrl);
     renderRelated(currentGif, currentVersion);
 
-    // Toggle Button Setup
     if (currentGif.url2) {
         document.getElementById('toggleCaptionWrapper').style.display = 'block';
-        if (currentVersion === 'normal') {
-            document.getElementById('captionToggle').classList.add('active');
-        }
+        if (currentVersion === 'normal') document.getElementById('captionToggle').classList.add('active');
     }
 }
 
