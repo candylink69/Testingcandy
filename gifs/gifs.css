@@ -1,36 +1,35 @@
 @import url('../css/style.css');
-
 body { padding-bottom: 20px; }
 
 /* ---------- Ad Banner Top ---------- */
 .gifs-top-ad-wrapper { display: flex; justify-content: center; margin: 2px 0 6px; min-height: 50px; }
 .gifs-top-ad { width: 320px; height: 50px; overflow: hidden; background: #111; border: 1px dashed #333; }
 
-/* ---------- Headings & Tabs (Tight Spacing) ---------- */
+/* ---------- Headings & Tabs ---------- */
 .gifs-main-heading { margin: 0 0 4px 0; font-size: 16px; color: #ffcc00; text-align: center; font-weight: bold; }
 .gifs-mixed-heading { margin: 6px 0 4px; font-size: 14px; color: #ff9900; text-align: center; letter-spacing: 1px; font-weight: bold; }
-
 .swipe-indicator { color: #cccccc; font-size: 10px; letter-spacing: 2px; margin: 0; opacity: 0.7; animation: pulseSwipe 2s infinite; }
 .tabs-wrapper { margin: 0 0 4px; }
 .tab-btn { padding: 6px 14px; font-size: 13px; }
 
-/* ---------- HOME PAGE 3D BUTTONS ---------- */
-.gif-type-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 5px 0 12px; }
+/* ---------- 3D BUTTONS (Heavy 3D) ---------- */
+.gif-type-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 15px; }
 .gif-type-btn {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 6px; padding: 12px 6px; border-radius: 12px; text-decoration: none;
-    font-weight: bold; color: #fff; font-size: 14px; border: 2px solid; 
+    gap: 8px; padding: 15px 10px; border-radius: 12px; text-decoration: none;
+    font-weight: 900; color: #fff; font-size: 14px; border: 2px solid; 
     position: relative; top: 0; transition: all 0.1s ease; text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 .gif-type-btn.captioned { 
     background: linear-gradient(145deg, #ff3300, #cc1100); border-color: #ff6600; 
-    box-shadow: 0 6px 0 #881800, 0 8px 15px rgba(0,0,0,0.4); 
+    box-shadow: 0 6px 0 #881800, 0 10px 15px rgba(0,0,0,0.5); 
 }
 .gif-type-btn.normal { 
     background: linear-gradient(145deg, #1a3a6a, #0a1a3a); border-color: #4488ff; 
-    box-shadow: 0 6px 0 #051020, 0 8px 15px rgba(0,0,0,0.4); 
+    box-shadow: 0 6px 0 #051020, 0 10px 15px rgba(0,0,0,0.5); 
 }
-.gif-type-btn:active { top: 6px; box-shadow: 0 0 0 transparent, 0 2px 4px rgba(0,0,0,0.3); }
+.gif-type-btn:active { top: 6px; box-shadow: 0 0px 0 transparent, 0 2px 4px rgba(0,0,0,0.3) !important; }
 .gif-type-icon { font-size: 26px; line-height: 1; }
 
 /* Search Icon & Latest Mix */
@@ -56,18 +55,11 @@ body { padding-bottom: 20px; }
 /* ---------- Pagination ---------- */
 #sectionPagination { display: flex; justify-content: center; gap: 6px; margin: 15px 0; flex-wrap: wrap; }
 
-/* ---------- VIEW PAGE (Single GIF) ---------- */
-.view-top-bar { display: flex; justify-content: space-between; margin: 4px 0; }
-.view-gif-sticky { position: sticky; top: 0; z-index: 100; background: #0b0b0b; padding: 8px 0; display: flex; justify-content: center; transition: opacity 0.2s; }
-.view-gif-sticky img, .view-gif-sticky video { max-height: 50vh; max-width: 100%; border-radius: 8px; border: 1px solid #333; }
-
-/* Action Row (Tags, Size, Download) */
+/* ---------- View Page Specific (Tags/Download) ---------- */
 .view-action-row { display: flex; justify-content: space-between; align-items: flex-start; margin: 10px 0; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 8px 10px; gap: 10px; }
 .view-tags-container { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
 .view-download-area { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .view-size-text { font-size: 12px; color: #ffaa44; font-weight: bold; }
-
-/* 3D Download Button (Chota) */
 .view-download-btn {
     background: linear-gradient(145deg, #ff3300, #cc1100); color: #fff; border: 1px solid #ff6600;
     padding: 6px 14px; font-size: 12px; font-weight: bold; border-radius: 20px; cursor: pointer;
@@ -84,4 +76,4 @@ body { padding-bottom: 20px; }
 @media (max-width: 400px) {
     .section-ctrl-left, .section-ctrl-right { font-size: 10px; }
     .section-header-row { gap: 6px; }
-                                                 }
+                    }
