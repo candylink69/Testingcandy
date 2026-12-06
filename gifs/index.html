@@ -47,31 +47,42 @@
             </div>
         </div>
 
-        <!-- ============ SECTION VIEW ============ -->
-        <div id="gifsSectionView" style="display:none;">
-            <h2 id="sectionHeading" class="gifs-main-heading">GIFs</h2>
+        <!-- ============ SECTION VIEW (captioned / normal) ============ -->
+<div id="gifsSectionView" style="display:none;">
 
-            <div id="searchContainer"></div>
-
-            <div class="swipe-indicator" id="swipeIndicator">← swipe →</div>
-
-            <div class="tabs-wrapper" id="tabsWrapper">
-                <div class="tabs-container">
-                    <button class="tab-btn active" data-tab="latest">🔥 LATEST</button>
-                    <button class="tab-btn" data-tab="categories">🎯 CATEGORIES</button>
-                </div>
-                <div class="tabs-underline"></div>
-            </div>
-
-            <div id="sectionLatestPanel" class="panel active-panel">
-                <div id="sectionLatestGrid" class="masonry-grid"></div>
-                <div id="sectionPagination" class="pagination-wrapper"></div>
-            </div>
-
-            <div id="sectionCategoriesPanel" class="panel">
-                <div id="sectionCategoriesGrid" class="categories-grid"></div>
-            </div>
+    <!-- 🔥 NAYA HEADER ROW (Left Button + Title + Right Button) -->
+    <div class="section-header-row">
+        <div class="section-ctrl-left">
+            <a href="index.html" class="back-btn" style="padding: 4px 10px; font-size: 11px;">← GIFs</a>
         </div>
+        <h2 id="sectionHeading" class="gifs-main-heading" style="margin: 0;">GIFs</h2>
+        <div class="section-ctrl-right" id="backToCatContainer">
+            <!-- Right button JS se aayega -->
+        </div>
+    </div>
+
+    <div id="searchContainer"></div>
+
+    <div class="swipe-indicator" id="swipeIndicator">← swipe →</div>
+
+    <div class="tabs-wrapper" id="tabsWrapper">
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="latest">🔥 LATEST</button>
+            <button class="tab-btn" data-tab="categories">🎯 CATEGORIES</button>
+        </div>
+        <div class="tabs-underline"></div>
+    </div>
+
+    <div id="sectionLatestPanel" class="panel active-panel">
+        <div id="sectionLatestGrid" class="masonry-grid"></div>
+        <div id="sectionPagination" class="pagination-wrapper"></div>
+    </div>
+
+    <div id="sectionCategoriesPanel" class="panel">
+        <div id="sectionCategoriesGrid" class="categories-grid"></div>
+    </div>
+
+</div>
 
         <div id="socialContainer"></div>
     </div>
