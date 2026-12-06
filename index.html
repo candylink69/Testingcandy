@@ -5,25 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Categories + Latest + Full Movies and Full Videos</title>
     <meta name="description" content="Watch the latest exclusive videos in HD with subtitles. All videos and movies are available with subtitles. New categories and trending videos updated daily.">
-    <!-- Font Awesome -->
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-    <!-- ✅ External CSS -->
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Bubble System CSS -->
     <link rel="stylesheet" href="bubble-system/bubble-styles.css">
 
-    <!-- Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
     <link rel="manifest" href="/icons/site.webmanifest">
 
-    <!-- ✅ Social Bar Script -->
     <script src="https://encyclopediainsoluble.com/4d/13/c4/4d13c4d080a3a07b7d1b3476eb816003.js"></script>
 
-    <!-- ✅ In-App Browser Redirect -->
     <script>
         (function() {
             const ua = navigator.userAgent;
@@ -41,41 +34,26 @@
         })();
     </script>
 
-    <!-- ✅ Age Gate -->
     <script src="age-gate.js" async></script>
 </head>
 <body>
 
-    <!-- ===== SIDE MENU ===== -->
     <div id="sideMenu"></div>
 
-    <!-- ===== MAIN CONTAINER ===== -->
     <div class="container">
 
-        <!-- TITLE -->
         <div id="headerContainer"></div>
-        
-        <!-- SOCIAL (TOP) -->
         <div id="socialContainer"></div>
 
         <div class="subtitle-badge">🎬 All videos available with Subtitles</div>
         
-
-        <!-- TOP AD -->
         <div id="ad-top" class="ad-spot"></div>
 
-        <!-- SEARCH -->
-        <div class="sticky-search">
-            <div class="search-container">
-                <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search videos by ID, title or category..." autocomplete="off">
-                <div id="searchResults"></div>
-            </div>
-        </div>
+        <!-- Naya Search Container (common.js load karega) -->
+        <div id="searchContainer"></div>
 
-        <!-- ===== POINT 9: SWIPE INDICATOR ===== -->
         <div class="swipe-indicator">← swipe →</div>
 
-        <!-- TABS -->
         <div class="tabs-wrapper">
             <div class="tabs-container">
                 <button class="tab-btn active" data-tab="latest">🔥 LATEST</button>
@@ -85,58 +63,44 @@
             <div class="tabs-underline"></div>
         </div>
 
-        <!-- ===== POINT 3: STATS BAR REPLACED WITH COUNT BUTTONS ===== -->
         <div id="statsCount" class="stats-count">
             <span class="count-item" id="totalVideosCount">0 Videos</span>
             <span class="count-item" id="totalCategoriesCount">0 Categories</span>
             <span class="count-item" id="trendingCount">0 Trending</span>
         </div>
 
-        <!-- LATEST PANEL -->
         <div id="latestPanel" class="panel active-panel">
             <div class="pagination-wrapper" id="latestPaginationTop"></div>
             <div id="latestDynamicGrid" class="latest-grid"></div>
             <div class="pagination-wrapper" id="latestPaginationBottom"></div>
         </div>
 
-        <!-- CATEGORIES PANEL -->
         <div id="categoriesPanel" class="panel">
             <div class="categories-grid" id="categoriesContainer"></div>
         </div>
 
-        <!-- TRENDING PANEL -->
         <div id="trendingPanel" class="panel">
             <div class="trending-grid" id="trendingContainer"></div>
         </div>
 
-        <!-- BOTTOM AD -->
         <div id="ad-bottom" class="ad-spot"></div>
 
-        <!-- SOCIAL (BOTTOM) -->
-        <div id="socialContainer"></div>
-
+        <!-- 🔥 Yahan socialContainer nahi, footerContainer hoga -->
+        <div id="footerContainer"></div>
 
     </div>
 
-    <!-- ===== STICKY AD ===== -->
     <div id="sticky"></div>
 
-    <!-- ========================================= -->
-    <!-- ✅ SCRIPTS (Modular) -->
-    <!-- ========================================= -->
-
-    <!-- Data Files (data/ folder) -->
     <script src="data/data.js"></script>
     <script src="data/thumbs.js"></script>
 
-    <!-- Bubble System -->
     <script src="bubble-system/bubble-sounds.js"></script>
     <script src="bubble-system/bubble-core.js"></script>
 
-    <!-- JS Modules -->
     <script src="js/ads.js"></script>
     <script src="js/common.js"></script>
     <script src="js/index.js"></script>
 
 </body>
-</html>
+                    </html>
