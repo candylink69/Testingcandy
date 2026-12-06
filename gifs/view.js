@@ -120,6 +120,24 @@ async function initView() {
     renderStickyGif(initialUrl, initialTitle);
     document.getElementById('viewTitle').textContent = initialTitle;
     renderCategories(currentGif, currentVersion); loadSize(initialUrl); renderRelated(currentGif, currentVersion);
+
+    // 🔥 Full Video Button Logic
+if (currentGif.full) {
+    const fullBtnContainer = document.getElementById('fullVideoContainer');
+    const fullBtn = document.getElementById('fullVideoBtn');
+    
+    // Path set karo (../ lagao taaki gifs folder se bahar nikal sake)
+    // Agar URL already http se shuru ho raha hai to direct use karo
+    if (currentGif.full.startsWith('http')) {
+        fullBtn.href = currentGif.full;
+    } else {
+        fullBtn.href = `../${currentGif.full}`; 
+    }
+    
+    fullBtnContainer.style.display = 'block';
+} else {
+    document.getElementById('fullVideoContainer').style.display = 'none';
+}
     
     // Show toggle if url2 exists
     if (currentGif.url2) {
