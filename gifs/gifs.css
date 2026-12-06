@@ -30,16 +30,14 @@ body { padding-bottom: 20px; }
 /* ============ SECTION HEADER ROW (Titles & Buttons) ============ */
 .section-header-row {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: center; /* Sabko beech me layega */
+    align-items: center;     /* Sabko ek line me rakhega */
+    gap: 12px;               /* Buttons aur title ke beech gap */
     margin: 8px 0 10px;
-    padding: 0 4px;
 }
 
 .section-ctrl-left, .section-ctrl-right {
-    flex: 1;
-    display: flex;
-    align-items: center;
+    flex: 0 1 auto; /* Jitni jagah chahiye utni lega, pura left/right nahi khayega */
 }
 
 .section-ctrl-right {
@@ -127,17 +125,7 @@ body { padding-bottom: 20px; }
     word-break: break-word;
     line-height: 1.2;
 }
-.section-header-row {
-    display: flex;
-    justify-content: center; /* Sabko beech me layega */
-    align-items: center;     /* Sabko ek line me rakhega */
-    gap: 12px;               /* Buttons aur title ke beech gap */
-    margin: 8px 0 10px;
-}
 
-.section-ctrl-left, .section-ctrl-right {
-    flex: 0 1 auto; /* Jitni jagah chahiye utni lega, pura left/right nahi khayega */
-}
 
 /* Mobile pe adjust karne ke liye */
 @media (max-width: 400px) {
