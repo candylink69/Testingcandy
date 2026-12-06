@@ -68,9 +68,10 @@ function toggleCaption() {
     if (!currentGif || !currentGif.url2) return;
     currentVersion = currentVersion === 'captioned' ? 'normal' : 'captioned';
     
-    // Fix: Hide toggle if switching to normal
-    document.getElementById('toggleCaptionWrapper').style.display = 'none';
-
+    const toggle = document.getElementById('captionToggle');
+    toggle.classList.toggle('active', currentVersion === 'normal');
+    // Toggle wrapper ab kabhi gayab nahi hoga
+    
     const stickyBox = document.getElementById('viewGifSticky');
     const titleEl = document.getElementById('viewTitle');
     const newUrl = currentVersion === 'captioned' ? currentGif.url1 : currentGif.url2;
@@ -120,9 +121,10 @@ async function initView() {
     document.getElementById('viewTitle').textContent = initialTitle;
     renderCategories(currentGif, currentVersion); loadSize(initialUrl); renderRelated(currentGif, currentVersion);
     
-    // Fix: Show toggle ONLY if Captioned version AND url2 exists
-    if (currentVersion === 'captioned' && currentGif.url2) {
+    // Show toggle if url2 exists
+    if (currentGif.url2) {
         document.getElementById('toggleCaptionWrapper').style.display = 'block';
+        if (currentVersion === 'normal') document.getElementById('captionToggle').classList.add('active');
     } else {
         document.getElementById('toggleCaptionWrapper').style.display = 'none';
     }
