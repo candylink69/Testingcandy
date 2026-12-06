@@ -27,7 +27,58 @@ body { padding-bottom: 20px; }
 }
 .tabs-wrapper { margin: 0 0 4px; }
 .tab-btn { padding: 6px 14px; font-size: 13px; }
+/* ============ SECTION HEADER ROW (Titles & Buttons) ============ */
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0 10px;
+    padding: 0 4px;
+}
 
+.section-ctrl-left, .section-ctrl-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.section-ctrl-right {
+    justify-content: flex-end; /* Right side me align karega */
+}
+
+/* ============ VIEW PAGE DOWNLOAD BUTTON (3D Effect) ============ */
+.view-download-btn {
+    background: linear-gradient(145deg, #ff3300, #cc1100);
+    color: #fff;
+    border: 1px solid #ff6600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    
+    /* 3D Shadow */
+    position: relative;
+    top: 0;
+    box-shadow: 0 3px 0 #881800, 0 4px 10px rgba(255, 51, 0, 0.3);
+    transition: all 0.15s ease;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.view-download-btn:hover {
+    background: #ff5500;
+}
+
+/* Click karne pe dabega */
+.view-download-btn:active {
+    top: 3px;
+    box-shadow: 0 0 0 transparent, 0 2px 4px rgba(255, 51, 0, 0.2);
+}
 /* ---------- Home Buttons ---------- */
 .gif-type-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 8px; }
 .gif-type-btn {
