@@ -1,5 +1,5 @@
 // ============================================================
-// INDEX.JS - FINAL FIXED (URL History + Pagination + Scroll Restore)
+// INDEX.JS - FINAL FIXED (URL History + Swipe + Scroll Restore)
 // ============================================================
 
 let allCategories = [];
@@ -12,7 +12,6 @@ let touchStartX = 0, touchStartY = 0;
 let currentTab = 'latest';
 let initialPinchDistance = 0;
 
-// ========== THUMBNAIL SAFE ==========
 function getThumbnailUrlSafe(videoId) {
     if (typeof getThumbnailUrl === 'function') {
         return getThumbnailUrl(videoId);
@@ -20,13 +19,11 @@ function getThumbnailUrlSafe(videoId) {
     return `https://via.placeholder.com/320x180?text=${videoId}`;
 }
 
-// ========== ESCAPE HTML ==========
 function escapeHtml(str) {
     if (!str) return '';
     return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;')).substring(0, 80);
 }
 
-// ========== BUBBLE TEXT ==========
 function bubbleText(text) {
     if (!text) return '';
     const escaped = escapeHtml(text);
@@ -36,7 +33,6 @@ function bubbleText(text) {
     }).join(' ');
 }
 
-// ========== GENERATE VIDEO CARD ==========
 function generateVideoCard(video) {
     let categoriesHtml = '';
     if (video.categories && Array.isArray(video.categories) && video.categories.length) {
@@ -66,7 +62,6 @@ function generateVideoCard(video) {
     </div>`;
 }
 
-// ========== PREVIEW HANDLERS ==========
 let currentActivePreview = null;
 
 function stopPreview() {
@@ -133,7 +128,6 @@ function handlePreviewTouchEnd(e) {
     if (card && currentActivePreview === card) setTimeout(() => { if (currentActivePreview === card) stopPreview(); }, 300);
 }
 
-// ========== RENDER LATEST PAGE ==========
 function renderLatestPage(pageNum, scrollToTop = true, updateHistory = true) {
     const container = document.getElementById('latestDynamicGrid');
     if (!container) return;
@@ -155,15 +149,11 @@ function renderLatestPage(pageNum, scrollToTop = true, updateHistory = true) {
     if (pageNum > totalPages) pageNum = totalPages;
     latestCurrentPage = pageNum;
 
-    // 👇 URL UPDATE LOGIC (History API)
     if (updateHistory) {
         const url = new URL(window.location);
         if (pageNum > 1) url.searchParams.set('page', pageNum);
-        else url.searchParams.delete('page'); // Page 1 par URL se 'page' hata do
-        
-        // Agar tab latest hai to URL me tab=latest mat dikhao, saaf URL rakho
+        else url.searchParams.delete('page');
         if (currentTab === 'latest') url.searchParams.delete('tab');
-        
         window.history.pushState({ tab: currentTab, page: pageNum }, '', url);
     }
     
@@ -205,7 +195,6 @@ function renderLatestPage(pageNum, scrollToTop = true, updateHistory = true) {
     if (scrollToTop) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-// ========== UPDATE PAGINATION CONTROLS ==========
 function updatePaginationControls(totalPages, currentPage) {
     const topDiv = document.getElementById('latestPaginationTop');
     const bottomDiv = document.getElementById('latestPaginationBottom');
@@ -261,7 +250,6 @@ function updatePaginationControls(totalPages, currentPage) {
     if (bottomDiv) attachEvents(bottomDiv);
 }
 
-// ========== CATEGORIES ==========
 async function loadCategories() {
     try {
         const res = await fetch('data/categories.json');
@@ -302,7 +290,6 @@ function displayCategories(cats) {
     });
 }
 
-// ========== TRENDING ==========
 function loadTrendingVideos() {
     const cont = document.getElementById('trendingContainer');
     if (!cont) return;
@@ -341,7 +328,6 @@ function loadTrendingVideos() {
             v.categories.forEach(catId => {
                 const cat = allCategories.find(c => c.id === catId);
                 const catName = cat ? cat.name : catId;
-                // ✅ FIX: yahan event.preventDefault() add kiya
                 catHtml += `<span class="category-tag" onclick="event.preventDefault(); event.stopPropagation(); goToCategory('${catId}')">${catName}</span>`;
             });
             catHtml += `</div>`;
@@ -360,7 +346,6 @@ function loadTrendingVideos() {
     });
 }
 
-// ========== STATS ==========
 function updateStatsBar() {
     const totalVideos = videos?.length || 0;
     const totalCategories = allCategories?.length || 0;
@@ -375,7 +360,6 @@ function updateStatsBar() {
     if (trendingCountEl) trendingCountEl.textContent = `${trendingCount} Trending`;
 }
 
-// ========== TAB SWITCHING ==========
 function switchTab(tabId, updateHistory = true) {
     currentTab = tabId;
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -386,14 +370,13 @@ function switchTab(tabId, updateHistory = true) {
     document.getElementById('categoriesPanel').classList.toggle('active-panel', tabId === 'categories');
     document.getElementById('trendingPanel').classList.toggle('active-panel', tabId === 'trending');
     
-    // 👇 URL UPDATE LOGIC FOR TABS
     if (updateHistory) {
         const url = new URL(window.location);
         if (tabId === 'latest') {
             url.searchParams.delete('tab');
         } else {
             url.searchParams.set('tab', tabId);
-            url.searchParams.delete('page'); // Tab change hone par page reset
+            url.searchParams.delete('page');
         }
         window.history.pushState({ tab: tabId, page: 1 }, '', url);
     }
@@ -411,37 +394,6 @@ function switchTab(tabId, updateHistory = true) {
     if (typeof closeMenu === 'function') closeMenu();
 }
 
-// ========== SEARCH ==========
-function setupSearch() {
-    const input = document.getElementById('searchInput');
-    const resultsDiv = document.getElementById('searchResults');
-    if (!input) return;
-    input.addEventListener('input', function() {
-        const q = this.value.toLowerCase().trim();
-        if (q.length < 2) { resultsDiv.style.display = 'none'; return; }
-        if (!videos) return;
-        const filtered = videos.filter(v => v.id.toLowerCase().includes(q) || (v.title && v.title.toLowerCase().includes(q)) || (v.categories && v.categories.some(c => c.toLowerCase().includes(q))));
-        if (filtered.length === 0) {
-            resultsDiv.innerHTML = '<div style="padding:15px;">No videos found</div>';
-            resultsDiv.style.display = 'block';
-            return;
-        }
-        let html = '';
-        filtered.forEach(v => {
-            html += `<div class="search-result-item" onclick="goToVideo('${v.id}')">
-                        <div class="search-video-id">${v.id}</div>
-                        ${v.title ? `<div class="search-video-title">${escapeHtml(v.title)}</div>` : ''}
-                    </div>`;
-        });
-        resultsDiv.innerHTML = html;
-        resultsDiv.style.display = 'block';
-    });
-    document.addEventListener('click', (e) => {
-        if (!input.contains(e.target) && !resultsDiv.contains(e.target)) resultsDiv.style.display = 'none';
-    });
-}
-
-// ========== SWIPE ==========
 function handleTouchStart(e) {
     touchStartX = e.changedTouches[0].screenX;
     touchStartY = e.changedTouches[0].screenY;
@@ -471,7 +423,6 @@ function handleTouchEnd(e) {
     else if (diffX < 0 && idx < tabs.length-1) switchTab(tabs[idx+1]);
 }
 
-// ========== GLOBALS ==========
 function goToVideo(id) { 
     const returnUrl = `index.html?tab=${currentTab}&page=${latestCurrentPage}&scroll=${window.scrollY}`;
     sessionStorage.setItem('returnUrl', returnUrl);
@@ -482,13 +433,19 @@ function goToCategory(id) {
     window.location.href = 'list.html?category=' + id; 
 }
 
-// ========== INIT & HISTORY POPSTATE ==========
+function restoreScrollPosition() {
+    const scrollPos = sessionStorage.getItem('scrollPosition');
+    if (scrollPos) {
+        window.scrollTo(0, parseInt(scrollPos));
+        sessionStorage.removeItem('scrollPosition');
+    }
+}
+
 function initIndex() {
     if (typeof videos !== 'undefined' && videos && videos.length) {
         reversedVideos = [...videos].reverse();
         loadCategories();
         loadTrendingVideos();
-        setupSearch();
         updateStatsBar();
         
         const urlParams = new URLSearchParams(window.location.search);
@@ -496,41 +453,38 @@ function initIndex() {
         const pageParam = parseInt(urlParams.get('page')) || 1;
         const scrollParam = parseInt(urlParams.get('scroll')) || 0;
         
-        // Initial Load pe history update nahi karni (false)
-        switchTab(tabParam, false);
+        switchTab(tabParam, false); // false means dont update history on init
         
         if (tabParam === 'latest') {
-            renderLatestPage(pageParam, false, false);
+            renderLatestPage(pageParam, false, false); // false means dont update history
         }
         
-        // Scroll Restore
         if (scrollParam > 0) {
-            setTimeout(() => window.scrollTo(0, scrollParam), 400);
-        } else {
-            restoreScrollPosition();
+            setTimeout(() => window.scrollTo(0, scrollParam), 300);
         }
         
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
         });
+        
+        // Swipe Listeners
         document.addEventListener('touchstart', handleTouchStart, { passive: true });
         document.addEventListener('touchend', handleTouchEnd, { passive: true });
-
+        
+        restoreScrollPosition();
     } else {
-        setTimeout(initIndex, 500);
+        setTimeout(initIndex, 500); 
     }
 }
 
-// 👇 NAYA: Browser ka Back/Forward button dabane par sahi page khule
+// Back / Forward Button Support
 window.addEventListener('popstate', function() {
     const urlParams = new URLSearchParams(window.location.search);
     const tabParam = urlParams.get('tab') || 'latest';
     const pageParam = parseInt(urlParams.get('page')) || 1;
 
-    // Tab Switch without updating history
     switchTab(tabParam, false);
 
-    // Render Page without updating history
     if (tabParam === 'latest') {
         renderLatestPage(pageParam, false, false);
     } else if (tabParam === 'categories') {
