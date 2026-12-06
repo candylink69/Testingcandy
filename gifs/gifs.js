@@ -23,6 +23,37 @@ async function loadCategories() {
     } catch (e) { allGifCategories = { captioned: [], normal: [] }; }
 }
 
+// 🔥 NAYA FUNCTION: Link2 wale data ko Normal section ke liye process karo
+function processDualGifs() {
+    let finalData = [];
+    gifsData.forEach(gif => {
+        // Captioned wala add karo
+        finalData.push(gif);
+
+        // Agar Link2 (Normal) hai, toh use alag ID ke sath add karo
+        if (gif.url2) {
+            finalData.push({
+                ...gif,
+                id: gif.id + '_normal', // Unique ID for routing
+                type: 'normal',
+                title: gif.title2 || gif.title, // Link 2 Title
+                url: gif.url2,
+                thumb: gif.url2,
+                url2: null // Taki iski copy na bane
+            });
+        }
+    });
+    // Ab main array ko update kar do
+    gifsData = finalData; 
+}
+
+// Aur initGifs me isko call karo:
+async function initGifs() {
+    await loadCategories();
+    processDualGifs(); // 👈 Ye line add karo
+
+    // ... baaki code same rahega
+
 function getCategoryName(type, catId) {
     const list = allGifCategories[type] || [];
     const cat = list.find(c => c.id === catId);
