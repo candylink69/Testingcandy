@@ -1,14 +1,14 @@
 {
   "captioned": [
-    { "id": "c-funny", "name": "😂 Funny" },
-    { "id": "c-memes", "name": "💬 Memes" },
-    { "id": "c-dark", "name": "🌑 Dark" },
-    { "id": "c-text", "name": "📝 Text" }
+    { "id": "c-funny", "name": "😂 Funny", "thumb": "https://via.placeholder.com/320x180?text=Funny" },
+    { "id": "c-memes", "name": "💬 Memes", "thumb": "https://via.placeholder.com/320x180?text=Memes" },
+    { "id": "c-dark", "name": "🌑 Dark", "thumb": "https://via.placeholder.com/320x180?text=Dark" },
+    { "id": "c-text", "name": "📝 Text", "thumb": "https://via.placeholder.com/320x180?text=Text" }
   ],
   "normal": [
-    { "id": "n-cute", "name": "🥰 Cute" },
-    { "id": "n-dance", "name": "💃 Dance" },
-    { "id": "n-reaction", "name": "😲 Reaction" },
-    { "id": "n-aesthetic", "name": "✨ Aesthetic" }
+    { "id": "n-cute", "name": "🥰 Cute", "thumb": "https://via.placeholder.com/320x180?text=Cute" },
+    { "id": "n-dance", "name": "💃 Dance", "thumb": "https://via.placeholder.com/320x180?text=Dance" },
+    { "id": "n-reaction", "name": "😲 Reaction", "thumb": "https://via.placeholder.com/320x180?text=Reaction" },
+    { "id": "n-aesthetic", "name": "✨ Aesthetic", "thumb": "https://via.placeholder.com/320x180?text=Aesthetic" }
   ]
 }
