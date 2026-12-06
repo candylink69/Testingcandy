@@ -57,6 +57,65 @@ function processGifsData() {
     });
 }
 
+// 🔥 NAYA SEARCH LOGIC (Categories first, then GIFs)
+function setupGifSearch() {
+    const input = document.getElementById('searchInput');
+    const results = document.getElementById('searchResults');
+    if (!input || !results) return;
+
+    input.addEventListener('input', function() {
+        const q = this.value.toLowerCase().trim();
+        if (q.length < 2) { results.style.display = 'none'; return; }
+
+        let matchedCats = [];
+        for (const type of ['captioned', 'normal']) {
+            const cats = allGifCategories[type] || [];
+            cats.forEach(cat => {
+                if (cat.name.toLowerCase().includes(q)) matchedCats.push({ ...cat, type });
+            });
+        }
+
+        const matchedGifs = processedGifs.filter(g => g.title.toLowerCase().includes(q));
+
+        if (matchedCats.length === 0 && matchedGifs.length === 0) {
+            results.innerHTML = '<div style="padding:15px;color:#888;text-align:center;">No results found</div>';
+            results.style.display = 'block';
+            return;
+        }
+
+        const highlight = (text) => {
+            const regex = new RegExp(`(${q})`, 'gi');
+            return text.replace(regex, '<span style="color:#ffcc00; font-weight:bold;">$1</span>');
+        };
+
+        let html = '';
+        if (matchedCats.length > 0) {
+            html += '<div style="padding: 8px 12px; font-size: 11px; color: #ff9900; font-weight: bold; background: rgba(255,255,255,0.05);">CATEGORIES</div>';
+            matchedCats.slice(0, 4).forEach(cat => {
+                html += `<div class="search-result-item" onclick="window.location.href='index.html?type=${cat.type}&category=${cat.id}&tab=categories'">
+                    <div style="font-size: 14px; color: #fff;">📁 ${highlight(cat.name)}</div>
+                </div>`;
+            });
+        }
+
+        if (matchedGifs.length > 0) {
+            html += '<div style="padding: 8px 12px; font-size: 11px; color: #ff9900; font-weight: bold; background: rgba(255,255,255,0.05);">GIFS</div>';
+            matchedGifs.slice(0, 6).forEach(g => {
+                html += `<div class="search-result-item" onclick="window.location.href='view.html?id=${g.baseId}&from=${g.type}'">
+                    <div style="font-size: 14px; color: #fff;">🎞️ ${highlight(g.title)}</div>
+                </div>`;
+            });
+        }
+
+        results.innerHTML = html;
+        results.style.display = 'block';
+    });
+
+    document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !results.contains(e.target)) results.style.display = 'none';
+    });
+}
+
 function adjustMasonryItem(item) {
     const img = item.querySelector('.gif-thumb');
     if (!img) return;
@@ -166,8 +225,6 @@ function renderSectionCategories() {
     if (!grid) return;
     const cats = allGifCategories[currentType] || [];
     if (!cats.length) { grid.innerHTML = '<p class="no-gifs-msg" style="grid-column:1/-1">No categories.</p>'; return; }
-    
-    // Fix: Added Thumbnails
     grid.innerHTML = cats.map(cat => {
         const count = processedGifs.filter(g => g.type === currentType && g.categories.includes(cat.id)).length;
         const thumb = cat.thumb || 'https://via.placeholder.com/320x180?text=Category';
@@ -188,7 +245,6 @@ function switchTab(tab) {
     document.querySelectorAll('#gifsSectionView .tab-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === tab));
     document.getElementById('sectionLatestPanel').classList.toggle('active-panel', tab === 'latest');
     document.getElementById('sectionCategoriesPanel').classList.toggle('active-panel', tab === 'categories');
-    // Fix: Recalculate Masonry when tab becomes visible
     if (tab === 'latest') {
         setTimeout(() => applyMasonry(document.getElementById('sectionLatestGrid')), 50);
     }
@@ -215,6 +271,8 @@ async function initGifs() {
         document.getElementById('gifsHomeView').style.display = 'none';
         document.getElementById('gifsSectionView').style.display = 'block';
         renderSection();
+        setupGifSearch(); // Search init for section
+        
         document.querySelectorAll('#gifsSectionView .tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
         if (currentTab === 'categories') switchTab('categories');
         const secView = document.getElementById('gifsSectionView');
@@ -225,6 +283,7 @@ async function initGifs() {
         document.getElementById('gifsSectionView').style.display = 'none';
         document.getElementById('gifsHomeView').style.display = 'block';
         renderHome();
+        setupGifSearch(); // Search init for home
         window.addEventListener('resize', () => applyMasonry(document.getElementById('homeMixedGrid')));
     }
 }
