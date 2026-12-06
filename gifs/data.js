@@ -14,6 +14,7 @@ const gifsData = [
         url1: 'https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif',
         title1: 'Mind blown reaction',
         url2: '', // Agar normal version nahi hai to khaali chhod do
-        title2: ''
+        title2: '',
+        full: 'video.html?v=V001'
     }
 ];
