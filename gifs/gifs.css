@@ -44,39 +44,48 @@ body { padding-bottom: 20px; }
     justify-content: flex-end; /* Right side me align karega */
 }
 
+.view-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 10px 0;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 8px 10px;
+    gap: 10px;
+}
+.view-tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex: 1; /* Left ki saari jagah lega */
+}
+.view-download-area {
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Size aur DL button ke beech */
+    flex-shrink: 0;
+}
+
 /* ============ VIEW PAGE DOWNLOAD BUTTON (3D Effect) ============ */
 .view-download-btn {
     background: linear-gradient(145deg, #ff3300, #cc1100);
-    color: #fff;
-    border: 1px solid #ff6600;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    
-    /* 3D Shadow */
-    position: relative;
-    top: 0;
-    box-shadow: 0 3px 0 #881800, 0 4px 10px rgba(255, 51, 0, 0.3);
-    transition: all 0.15s ease;
-    outline: none;
-    -webkit-tap-highlight-color: transparent;
+    color: #fff; border: 1px solid #ff6600;
+    padding: 4px 12px; font-size: 12px; font-weight: bold;
+    border-radius: 20px; cursor: pointer;
+    position: relative; top: 0;
+    box-shadow: 0 3px 0 #881800;
+    transition: 0.1s;
 }
+.view-download-btn:active { top: 3px; box-shadow: none; }
+.view-size-text { font-size: 12px; color: #ffaa44; font-weight: bold; }
+
 
 .view-download-btn:hover {
     background: #ff5500;
 }
 
-/* Click karne pe dabega */
-.view-download-btn:active {
-    top: 3px;
-    box-shadow: 0 0 0 transparent, 0 2px 4px rgba(255, 51, 0, 0.2);
-}
+
 /* ---------- Home Buttons ---------- */
 .gif-type-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 8px; }
 .gif-type-btn {
@@ -126,6 +135,21 @@ body { padding-bottom: 20px; }
     line-height: 1.2;
 }
 
+/* Toggle Switch Design */
+.toggle-switch {
+    width: 44px; height: 24px;
+    background: #555; border-radius: 24px;
+    position: relative; display: inline-block;
+    vertical-align: middle; cursor: pointer;
+    transition: 0.3s;
+}
+.toggle-switch.active { background: #2ecc71; }
+.toggle-knob {
+    width: 20px; height: 20px; background: #fff;
+    border-radius: 50%; position: absolute;
+    top: 2px; left: 2px; transition: 0.3s;
+}
+.toggle-switch.active .toggle-knob { left: 22px; }
 
 /* Mobile pe adjust karne ke liye */
 @media (max-width: 400px) {
