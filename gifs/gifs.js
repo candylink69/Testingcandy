@@ -15,6 +15,17 @@ function escapeHtml(str) {
     return String(str).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 }
 
+function toggleSearch() {
+    const wrapper = document.getElementById('searchWrapper');
+    if (wrapper.style.display === 'none') {
+        wrapper.style.display = 'block';
+        const input = document.getElementById('searchInput');
+        if (input) input.focus();
+    } else {
+        wrapper.style.display = 'none';
+    }
+}
+
 async function loadCategories() {
     try {
         const res = await fetch('categories.json');
@@ -28,7 +39,6 @@ function getCategoryName(type, catId) {
     return cat ? cat.name : catId;
 }
 
-// 🔥 DATA PROCESSING: c- Captions ke liye, n- Normal ke liye
 function processGifsData() {
     processedGifs = [];
     gifsData.forEach(gif => {
@@ -81,7 +91,6 @@ function gifCardHtml(gif) {
 function renderHome() {
     const grid = document.getElementById('homeMixedGrid');
     if (!grid) return;
-
     const captioned = processedGifs.filter(g => g.type === 'captioned');
     const normal = processedGifs.filter(g => g.type === 'normal');
     const mixed = [];
@@ -90,10 +99,8 @@ function renderHome() {
         if (i < captioned.length) mixed.push(captioned[i++]);
         if (j < normal.length) mixed.push(normal[j++]);
     }
-
     const slice = mixed.slice(0, homeLoaded + GIFS_PER_PAGE);
     homeLoaded = slice.length;
-
     grid.innerHTML = slice.map(gifCardHtml).join('') || '<p class="no-gifs-msg">😔 No GIFs available.</p>';
     applyMasonry(grid);
     const btn = document.getElementById('homeLoadMoreBtn');
@@ -159,19 +166,34 @@ function renderSectionCategories() {
     if (!grid) return;
     const cats = allGifCategories[currentType] || [];
     if (!cats.length) { grid.innerHTML = '<p class="no-gifs-msg" style="grid-column:1/-1">No categories.</p>'; return; }
+    
+    // Fix: Added Thumbnails
     grid.innerHTML = cats.map(cat => {
         const count = processedGifs.filter(g => g.type === currentType && g.categories.includes(cat.id)).length;
-        return `<div class="category-card" onclick="selectSectionCategory('${escapeHtml(cat.id)}')"><div class="category-name">${escapeHtml(cat.name)}</div><div class="video-count">${count} gifs</div></div>`;
+        const thumb = cat.thumb || 'https://via.placeholder.com/320x180?text=Category';
+        return `
+            <div class="category-card" onclick="selectSectionCategory('${escapeHtml(cat.id)}')">
+                <img src="${thumb}" class="category-thumb" alt="${escapeHtml(cat.name)}" loading="lazy" onerror="this.src='https://via.placeholder.com/320x180?text=No+Image'">
+                <div class="video-count" style="position:absolute; top:5px; right:5px;">${count} gifs</div>
+                <div class="category-name">${escapeHtml(cat.name)}</div>
+            </div>
+        `;
     }).join('');
 }
 
 function selectSectionCategory(catId) { const url = new URL(window.location); url.searchParams.set('category', catId); window.location.href = url.toString(); }
+
 function switchTab(tab) {
     currentTab = tab;
     document.querySelectorAll('#gifsSectionView .tab-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === tab));
     document.getElementById('sectionLatestPanel').classList.toggle('active-panel', tab === 'latest');
     document.getElementById('sectionCategoriesPanel').classList.toggle('active-panel', tab === 'categories');
+    // Fix: Recalculate Masonry when tab becomes visible
+    if (tab === 'latest') {
+        setTimeout(() => applyMasonry(document.getElementById('sectionLatestGrid')), 50);
+    }
 }
+
 function handleTouchStart(e) { touchStartX = e.changedTouches[0].screenX; touchStartY = e.changedTouches[0].screenY; }
 function handleTouchEnd(e) {
     const dx = e.changedTouches[0].screenX - touchStartX, dy = e.changedTouches[0].screenY - touchStartY;
