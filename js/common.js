@@ -2,6 +2,9 @@
 // COMMON.JS - Menu, Social, Search, In-App Redirect
 // ============================================================
 
+// ========== GLOBAL VARIABLE FOR SEARCH ==========
+let allVideoCategoriesGlobal = []; // Video categories ko store karne ke liye
+
 // ========== IN-APP REDIRECT ==========
 (function() {
     const ua = navigator.userAgent;
@@ -111,30 +114,28 @@ function loadSideMenu() {
                 <li><a href="${basePath}index.html?tab=trending" onclick="goToTab('trending'); return false;" class="menu-link" data-page="trending">⚡ Trending</a></li>
 
                 <li class="menu-has-submenu">
-    <a href="${basePath}gifs/" class="menu-link" onclick="toggleGifSubmenu(event); return false;">
-        <span>🎞️ GIFs</span>
-        <span id="gifSubmenuArrow" class="submenu-arrow">▾</span>
-    </a>
-    <ul id="gifSubmenu" class="menu-submenu" style="display:none;">
-        <li><a href="${basePath}gifs/" class="menu-link">🏠 GIFs Home</a></li>
-        <li><a href="${basePath}gifs/?type=captioned" class="menu-link">💬 Caption GIFs</a></li>
-        <li><a href="${basePath}gifs/?type=normal" class="menu-link">🖼️ Normal GIFs</a></li>
-        
-        <!-- NAYA: Caption Categories Nested -->
-        <li class="submenu-heading-toggle" onclick="toggleSubSubmenu('gifCaptionCatsList', 'gifCaptionArrow')">
-            <span>📁 Caption Categories</span>
-            <span id="gifCaptionArrow" class="submenu-arrow">▾</span>
-        </li>
-        <li><ul id="gifCaptionCatsList" class="nested-submenu" style="display:none;"></ul></li>
-        
-        <!-- NAYA: Normal Categories Nested -->
-        <li class="submenu-heading-toggle" onclick="toggleSubSubmenu('gifNormalCatsList', 'gifNormalArrow')">
-            <span>📁 Normal Categories</span>
-            <span id="gifNormalArrow" class="submenu-arrow">▾</span>
-        </li>
-        <li><ul id="gifNormalCatsList" class="nested-submenu" style="display:none;"></ul></li>
-    </ul>
-</li>
+                    <a href="${basePath}gifs/" class="menu-link" onclick="toggleGifSubmenu(event); return false;">
+                        <span>🎞️ GIFs</span>
+                        <span id="gifSubmenuArrow" class="submenu-arrow">▾</span>
+                    </a>
+                    <ul id="gifSubmenu" class="menu-submenu" style="display:none;">
+                        <li><a href="${basePath}gifs/" class="menu-link">🏠 GIFs Home</a></li>
+                        <li><a href="${basePath}gifs/?type=captioned" class="menu-link">💬 Caption GIFs</a></li>
+                        <li><a href="${basePath}gifs/?type=normal" class="menu-link">🖼️ Normal GIFs</a></li>
+                        
+                        <li class="submenu-heading-toggle" onclick="toggleSubSubmenu('gifCaptionCatsList', 'gifCaptionArrow')">
+                            <span>📁 Caption Categories</span>
+                            <span id="gifCaptionArrow" class="submenu-arrow">▾</span>
+                        </li>
+                        <li><ul id="gifCaptionCatsList" class="nested-submenu" style="display:none;"></ul></li>
+                        
+                        <li class="submenu-heading-toggle" onclick="toggleSubSubmenu('gifNormalCatsList', 'gifNormalArrow')">
+                            <span>📁 Normal Categories</span>
+                            <span id="gifNormalArrow" class="submenu-arrow">▾</span>
+                        </li>
+                        <li><ul id="gifNormalCatsList" class="nested-submenu" style="display:none;"></ul></li>
+                    </ul>
+                </li>
 
                 <li class="menu-has-submenu">
                     <a href="#" class="menu-link" onclick="toggleCategorySubmenu(event); return false;">
@@ -162,11 +163,11 @@ function loadSideMenu() {
     fetch(basePath + 'data/categories.json')
         .then(response => response.json())
         .then(categories => {
+            allVideoCategoriesGlobal = categories; // 👈 Search ke liye save kiya
             const list = document.getElementById('menuCategoryList');
             if (!list) return;
             list.innerHTML = '';
             categories.forEach(cat => {
-                // <li> ki jagah direct <a> use kiya hai grid ke liye
                 list.innerHTML += `<a href="${basePath}list.html?category=${cat.id}" class="menu-link">▶ ${cat.name}</a>`;
             });
         })
@@ -187,7 +188,7 @@ function loadSideMenu() {
         .catch(() => {});
 
     highlightActiveMenu();
-            }
+}
 
 // ========== ACTIVE LINK HIGHLIGHT ==========
 function highlightActiveMenu() {
@@ -218,7 +219,6 @@ function loadHeader() {
     const container = document.getElementById('headerContainer');
     if (!container) return;
     
-    // alt="" kar diya taaki text na dikhe, aur onerror se toota icon bhi hat jayega
     container.innerHTML = `
         <div class="title">
             <img src="${basePath}icons/android-chrome-192x192.png" 
@@ -235,7 +235,6 @@ function loadSocial() {
     const container = document.getElementById('socialContainer');
     if (!container) return;
 
-    // Sirf text aur icon, koi back button nahi
     container.innerHTML = `
         <div class="social-inline-row" style="display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0 0;">
             <span style="font-size: 11px; color: #ffcc88;">✨For the latest updates, you can join with us on Telegram👉🏻</span>
@@ -260,8 +259,7 @@ function loadSearchBar() {
     setupSearchLogic();
 }
 
-// ========== SEARCH LOGIC ==========
-// ========== SEARCH LOGIC (For Videos) ==========
+// ========== NAYA SEARCH LOGIC (VIDEOS) ==========
 function setupSearchLogic() {
     if (isGifsPage) return; // GIFs page pe ye video search nahi chalega
 
@@ -279,33 +277,50 @@ function setupSearchLogic() {
             return;
         }
 
-        // Video ko ID, Title aur Category se filter karna
-        const filtered = videos.filter(v => 
+        // 1. CATEGORIES SEARCH (Pehle categories dhoondho)
+        let matchedCats = [];
+        if (typeof allVideoCategoriesGlobal !== 'undefined' && allVideoCategoriesGlobal.length) {
+            matchedCats = allVideoCategoriesGlobal.filter(c => 
+                c.name.toLowerCase().includes(query) || c.id.toLowerCase().includes(query)
+            );
+        }
+
+        let catHTML = '';
+        if (matchedCats.length > 0) {
+            catHTML += '<div style="padding: 8px 12px; font-size: 11px; color: #ff9900; font-weight: bold; background: rgba(255,255,255,0.05);">CATEGORIES</div>';
+            matchedCats.slice(0, 4).forEach(cat => {
+                catHTML += `<div class="search-result-item" onclick="goToCategory('${cat.id}')">
+                    <div style="font-size: 14px; color: #fff;">📁 ${highlightText(cat.name, query)}</div>
+                </div>`;
+            });
+        }
+
+        // 2. VIDEOS SEARCH (Uske baad videos)
+        const matchedVideos = videos.filter(v => 
             v.id.toLowerCase().includes(query) || 
             (v.title && v.title.toLowerCase().includes(query)) || 
             (v.categories && v.categories.some(c => c.toLowerCase().includes(query)))
         );
 
-        if (filtered.length === 0) {
-            searchResults.innerHTML = '<div style="padding:15px;color:#888;">No videos found</div>';
-            searchResults.style.display = 'block';
-            return;
+        let videoHTML = '';
+        if (matchedVideos.length > 0) {
+            videoHTML += '<div style="padding: 8px 12px; font-size: 11px; color: #ff9900; font-weight: bold; background: rgba(255,255,255,0.05);">VIDEOS</div>';
+            matchedVideos.slice(0, 10).forEach(v => {
+                const vidId = highlightText(v.id, query);
+                const vidTitle = v.title ? highlightText(v.title.substring(0, 50), query) : '';
+                videoHTML += `<div class="search-result-item" onclick="goToVideo('${v.id}')">
+                    <div class="search-video-id">${vidId}</div>
+                    ${vidTitle ? `<div class="search-video-title" style="color:#ccc;font-size:12px;">${vidTitle}</div>` : ''}
+                </div>`;
+            });
         }
 
-        // Highlight Function (Jo word type kiya wo yellow hoga)
-        const highlight = (text) => {
-            const regex = new RegExp(`(${query})`, 'gi');
-            return text.replace(regex, '<span style="color:#ffcc00; font-weight:bold;">$1</span>');
-        };
-        
-        let html = '';
-        filtered.slice(0, 10).forEach(v => {
-            html += `<div class="search-result-item" onclick="goToVideo('${v.id}')">
-                <div class="search-video-id">${highlight(v.id)}</div>
-                ${v.title ? `<div class="search-video-title" style="color:#ccc;font-size:12px;">${highlight(v.title.substring(0, 50))}</div>` : ''}
-            </div>`;
-        });
-        searchResults.innerHTML = html;
+        // 3. RESULT SHOW KARO
+        if (catHTML === '' && videoHTML === '') {
+            searchResults.innerHTML = '<div style="padding:15px;color:#888;">No results found</div>';
+        } else {
+            searchResults.innerHTML = catHTML + videoHTML;
+        }
         searchResults.style.display = 'block';
     });
     
@@ -315,6 +330,13 @@ function setupSearchLogic() {
             if (searchResults) searchResults.style.display = 'none';
         }
     });
+}
+
+// Highlight Helper Function
+function highlightText(text, query) {
+    if (!query) return text;
+    const regex = new RegExp(`(${query})`, 'gi');
+    return text.replace(regex, '<span style="color:#ffcc00; font-weight:bold;">$1</span>');
 }
 
 // ========== INJECT MENU BUTTON ==========
