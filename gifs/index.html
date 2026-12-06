@@ -39,9 +39,14 @@
                 </a>
             </div>
 
-            <!-- Search Wrapper for Home -->
+            <!-- 🔥 Home Search Wrapper (Alag ID) -->
             <div class="search-wrapper" id="searchWrapper" style="display:none; margin-bottom: 10px;">
-                <div id="searchContainer"></div>
+                <div class="sticky-search" style="margin: 0; padding: 0;">
+                    <div class="search-container">
+                        <input type="text" class="search-box" id="homeSearchInput" placeholder="🔍 Search GIFs..." autocomplete="off">
+                        <div id="homeSearchResults"></div>
+                    </div>
+                </div>
             </div>
 
             <div class="mix-header-row">
@@ -69,7 +74,13 @@
                 <div class="section-ctrl-right" id="backToCatContainer"></div>
             </div>
 
-            <div id="searchContainer"></div>
+            <!-- 🔥 Section Search Bar (Alag ID) -->
+            <div class="sticky-search" style="margin: 0 -12px 2px -12px; padding: 0 12px 2px;">
+                <div class="search-container">
+                    <input type="text" class="search-box" id="sectionSearchInput" placeholder="🔍 Search GIFs..." autocomplete="off">
+                    <div id="sectionSearchResults"></div>
+                </div>
+            </div>
 
             <div class="swipe-indicator" id="swipeIndicator">← swipe →</div>
 
