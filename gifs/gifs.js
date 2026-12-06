@@ -1,7 +1,3 @@
-// ============================================================
-// GIFS.JS - Main Logic (Home, Tabs, Categories)
-// ============================================================
-
 const GIFS_PER_PAGE = 20;
 let allGifCategories = { captioned: [], normal: [] };
 let currentType = null;
@@ -32,30 +28,20 @@ function getCategoryName(type, catId) {
     return cat ? cat.name : catId;
 }
 
-// 🔥 DATA PROCESS: c- Captions ke liye, n- Normal ke liye
+// 🔥 DATA PROCESSING: c- Captions ke liye, n- Normal ke liye
 function processGifsData() {
     processedGifs = [];
     gifsData.forEach(gif => {
         if (gif.url1) {
             processedGifs.push({
-                id: gif.id,
-                baseId: gif.id,
-                type: 'captioned',
-                title: gif.title1 || gif.id,
-                url: gif.url1,
-                categories: (gif.categories || []).filter(c => c.startsWith('c-')),
-                thumb: gif.url1
+                id: gif.id, baseId: gif.id, type: 'captioned', title: gif.title1 || gif.id,
+                url: gif.url1, categories: (gif.categories || []).filter(c => c.startsWith('c-')), thumb: gif.url1
             });
         }
         if (gif.url2) {
             processedGifs.push({
-                id: gif.id + '_normal',
-                baseId: gif.id,
-                type: 'normal',
-                title: gif.title2 || gif.id,
-                url: gif.url2,
-                categories: (gif.categories || []).filter(c => c.startsWith('n-')),
-                thumb: gif.url2
+                id: gif.id + '_normal', baseId: gif.id, type: 'normal', title: gif.title2 || gif.id,
+                url: gif.url2, categories: (gif.categories || []).filter(c => c.startsWith('n-')), thumb: gif.url2
             });
         }
     });
@@ -70,20 +56,13 @@ function adjustMasonryItem(item) {
         let imgH = cardWidth;
         if (img.naturalWidth && img.naturalHeight) {
             imgH = cardWidth * (img.naturalHeight / img.naturalWidth);
-            img.style.height = `${imgH}px`;
-            img.style.aspectRatio = 'auto';
-        } else {
-            img.style.height = `${imgH}px`;
-        }
+            img.style.height = `${imgH}px`; img.style.aspectRatio = 'auto';
+        } else { img.style.height = `${imgH}px`; }
         const infoH = item.querySelector('.gif-info')?.offsetHeight || 0;
-        const span = Math.max(1, Math.ceil((imgH + infoH + 6) / 16)); 
-        item.style.gridRowEnd = `span ${span}`;
+        item.style.gridRowEnd = `span ${Math.max(1, Math.ceil((imgH + infoH + 6) / 16))}`;
     };
     if (img.complete && img.naturalWidth) apply();
-    else {
-        img.addEventListener('load', apply, { once: true });
-        setTimeout(apply, 1200); 
-    }
+    else { img.addEventListener('load', apply, { once: true }); setTimeout(apply, 1200); }
 }
 
 function applyMasonry(gridEl) {
@@ -92,16 +71,13 @@ function applyMasonry(gridEl) {
 }
 
 function gifCardHtml(gif) {
-    const title = escapeHtml(gif.title || gif.id);
     return `
         <a href="view.html?id=${encodeURIComponent(gif.baseId)}&from=${gif.type}" class="masonry-item">
-            <img class="gif-thumb" src="${escapeHtml(gif.thumb)}" alt="${title}" loading="lazy" onerror="this.src='https://via.placeholder.com/320x320?text=GIF'">
-            <div class="gif-info">${title}</div>
-        </a>
-    `;
+            <img class="gif-thumb" src="${escapeHtml(gif.thumb)}" alt="${escapeHtml(gif.title)}" loading="lazy" onerror="this.src='https://via.placeholder.com/320x320?text=GIF'">
+            <div class="gif-info">${escapeHtml(gif.title)}</div>
+        </a>`;
 }
 
-// ========== HOME VIEW ==========
 function renderHome() {
     const grid = document.getElementById('homeMixedGrid');
     if (!grid) return;
@@ -120,7 +96,6 @@ function renderHome() {
 
     grid.innerHTML = slice.map(gifCardHtml).join('') || '<p class="no-gifs-msg">😔 No GIFs available.</p>';
     applyMasonry(grid);
-
     const btn = document.getElementById('homeLoadMoreBtn');
     if (btn) btn.style.display = (homeLoaded >= mixed.length) ? 'none' : 'inline-block';
 }
@@ -130,7 +105,6 @@ function loadMoreHome() {
     window.scrollTo({ top: document.body.scrollHeight - window.innerHeight - 100, behavior: 'smooth' });
 }
 
-// ========== SECTION VIEW ==========
 function renderSection() {
     if (!currentType) return;
     const heading = document.getElementById('sectionHeading');
@@ -143,16 +117,14 @@ function renderSection() {
         heading.textContent = `📁 ${catName}`;
         document.title = `${catName} - CandyLink69`;
         if (backToCatContainer) backToCatContainer.innerHTML = `<a href="?type=${currentType}&tab=categories" class="back-btn" style="padding: 4px 10px; font-size: 11px;">Categories →</a>`;
-        tabsWrapper.style.display = 'none';
-        swipeInd.style.display = 'none';
+        tabsWrapper.style.display = 'none'; swipeInd.style.display = 'none';
         filteredGifs = processedGifs.filter(g => g.type === currentType && g.categories.includes(currentCategory));
         renderSectionLatest();
     } else {
         heading.textContent = currentType === 'captioned' ? '💬 Caption GIFs' : '🖼️ Normal GIFs';
         document.title = (currentType === 'captioned' ? 'Caption GIFs' : 'Normal GIFs') + ' - CandyLink69';
         if (backToCatContainer) backToCatContainer.innerHTML = '';
-        tabsWrapper.style.display = 'block';
-        swipeInd.style.display = 'block';
+        tabsWrapper.style.display = 'block'; swipeInd.style.display = 'block';
         filteredGifs = processedGifs.filter(g => g.type === currentType);
         renderSectionLatest();
         renderSectionCategories();
@@ -174,21 +146,13 @@ function renderSectionPagination(totalPages) {
     const pag = document.getElementById('sectionPagination');
     if (!pag) return;
     if (totalPages <= 1 || currentCategory) { pag.innerHTML = ''; return; }
-    const buildBtn = (label, page, disabled, active) => `<button class="page-num ${active ? 'active-page' : ''}" ${disabled ? 'disabled' : ''} onclick="gotoSectionPage(${page})">${label}</button>`;
     let html = `<button class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="gotoSectionPage(${currentPage - 1})">◀ PREV</button>`;
-    let start = Math.max(1, currentPage - 2), end = Math.min(totalPages, start + 4);
-    if (start > 1) { html += buildBtn('1', 1, false, false); if (start > 2) html += '<span class="ellipsis">...</span>'; }
-    for (let p = start; p <= end; p++) html += buildBtn(p, p, false, p === currentPage);
-    if (end < totalPages) { if (end < totalPages - 1) html += '<span class="ellipsis">...</span>'; html += buildBtn(totalPages, totalPages, false, false); }
+    html += `<button class="page-num active-page">${currentPage}</button>`;
     html += `<button class="pagination-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="gotoSectionPage(${currentPage + 1})">NEXT ▶</button>`;
     pag.innerHTML = html;
 }
 
-function gotoSectionPage(p) {
-    currentPage = Math.max(1, p);
-    renderSectionLatest();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+function gotoSectionPage(p) { currentPage = Math.max(1, p); renderSectionLatest(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
 function renderSectionCategories() {
     const grid = document.getElementById('sectionCategoriesGrid');
@@ -201,25 +165,18 @@ function renderSectionCategories() {
     }).join('');
 }
 
-function selectSectionCategory(catId) {
-    const url = new URL(window.location);
-    url.searchParams.set('category', catId);
-    window.location.href = url.toString();
-}
-
+function selectSectionCategory(catId) { const url = new URL(window.location); url.searchParams.set('category', catId); window.location.href = url.toString(); }
 function switchTab(tab) {
     currentTab = tab;
     document.querySelectorAll('#gifsSectionView .tab-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === tab));
     document.getElementById('sectionLatestPanel').classList.toggle('active-panel', tab === 'latest');
     document.getElementById('sectionCategoriesPanel').classList.toggle('active-panel', tab === 'categories');
 }
-
 function handleTouchStart(e) { touchStartX = e.changedTouches[0].screenX; touchStartY = e.changedTouches[0].screenY; }
 function handleTouchEnd(e) {
     const dx = e.changedTouches[0].screenX - touchStartX, dy = e.changedTouches[0].screenY - touchStartY;
     if (Math.abs(dy) > Math.abs(dx) || Math.abs(dx) < SWIPE_THRESHOLD) return;
-    if (dx > 0 && currentTab === 'categories') switchTab('latest');
-    else if (dx < 0 && currentTab === 'latest') switchTab('categories');
+    if (dx > 0 && currentTab === 'categories') switchTab('latest'); else if (dx < 0 && currentTab === 'latest') switchTab('categories');
 }
 
 async function initGifs() {
@@ -249,6 +206,4 @@ async function initGifs() {
         window.addEventListener('resize', () => applyMasonry(document.getElementById('homeMixedGrid')));
     }
 }
-
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGifs);
-else initGifs();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGifs); else initGifs();
