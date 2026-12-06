@@ -25,24 +25,37 @@
 
         <div class="view-gif-sticky" id="viewGifSticky"></div>
 
-        <div class="view-action-row">
-            <div class="view-tags-container" id="viewTags"></div>
-            <div class="view-download-area">
-                <span class="view-size-text" id="viewSize">...</span>
-                <!-- Fix: Download Text and Spacing -->
-                <button class="view-download-btn" id="downloadBtn" onclick="downloadCurrentGif()">Download</button>
-            </div>
+        <!-- 🔥 NAYA: DEPTH BOX (Jisme Tags, Download, Full Video, Toggle sab hain) -->
+<div class="action-depth-box">
+    
+    <!-- Row 1: Tags (Left) + Size & Download (Right) -->
+    <div class="view-action-row">
+        <div class="view-tags-container" id="viewTags"></div>
+        <div class="view-download-area">
+            <span class="view-size-text" id="viewSize">...</span>
+            <button class="view-download-btn" id="downloadBtn" onclick="downloadCurrentGif()">Download</button>
+        </div>
+    </div>
+
+    <!-- Row 2: Full Video (Left) + Toggle Caption (Right) -->
+    <div class="view-bottom-actions">
+        <!-- Full Video Button (Hidden by default) -->
+        <div id="fullVideoContainer" style="display: none;">
+            <a id="fullVideoBtn" href="#" class="watch-full-btn">
+                <i class="fas fa-play-circle"></i> GIFs Full Video
+            </a>
         </div>
 
-        <div class="view-title" id="viewTitle"></div>
-
-        <!-- Toggle Button Wrapper -->
-        <div id="toggleCaptionWrapper" style="display:none; margin: 15px 0; text-align: center;">
-            <span style="color: #ccc; font-size: 13px; margin-right: 10px;">Remove Caption</span>
+        <!-- Toggle Button (Hidden by default) -->
+        <div id="toggleCaptionWrapper" style="display:none; align-items: center; gap: 8px;">
+            <span style="color: #ccc; font-size: 12px;">Remove Caption</span>
             <div class="toggle-switch" id="captionToggle" onclick="toggleCaption()">
                 <div class="toggle-knob"></div>
             </div>
         </div>
+    </div>
+
+</div>
 
         <div class="view-related-heading" style="font-size: 15px; font-weight: bold; color: #ff9900; text-align: center; margin: 20px 0 10px; letter-spacing: 1px;">🔥 Related GIFs</div>
         <div class="masonry-grid" id="viewRelatedGrid"></div>
