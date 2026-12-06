@@ -30,14 +30,24 @@
             <!-- injected -->
         </div>
 
-        <!-- Size + Download -->
-        <div class="view-size-row">
-            <span class="view-size-text" id="viewSize">...</span>
-            <button class="view-download-btn" id="downloadBtn" onclick="downloadCurrentGif()">⬇ Download</button>
-        </div>
+        <!-- Size + Download + Tags (Combined Row) -->
+<div class="view-action-row">
+    <div class="view-tags-container" id="viewTags"></div>
+    <div class="view-download-area">
+        <span class="view-size-text" id="viewSize">...</span>
+        <button class="view-download-btn" id="downloadBtn" onclick="downloadCurrentGif()">⬇ DL</button>
+    </div>
+</div>
 
-        <!-- Title -->
-        <div class="view-title" id="viewTitle"></div>
+<!-- Title -->
+<div class="view-title" id="viewTitle"></div>
+        <!-- 🔥 NAYA: Toggle Caption (Sirf tab dikhega jab Link2 hoga) -->
+<div id="toggleCaptionWrapper" style="display:none; margin: 15px 0; text-align: center;">
+    <span style="color: #ccc; font-size: 13px; margin-right: 10px;">Remove Caption</span>
+    <div class="toggle-switch" id="captionToggle" onclick="toggleCaption()">
+        <div class="toggle-knob"></div>
+    </div>
+</div>
 
         <!-- Categories -->
         <div class="video-categories" id="viewCategories" style="justify-content:center; margin-bottom:16px;"></div>
