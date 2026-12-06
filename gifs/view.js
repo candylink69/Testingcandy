@@ -15,7 +15,7 @@ async function loadCategories() {
     try { const res = await fetch('categories.json'); allGifCategories = await res.json(); } catch (e) { }
 }
 function formatSize(bytes) {
-    if (!bytes || isNaN(bytes)) return '—';
+    if (!bytes || isNaN(bytes)) return '';
     if (bytes < 1024) return bytes + ' B';
     if (bytes < 1048576) return (bytes / 1024).toFixed(0) + ' KB';
     return (bytes / 1048576).toFixed(1) + ' MB';
@@ -27,8 +27,8 @@ async function loadSize(url) {
     try { 
         const res = await fetch(url, { method: 'HEAD' }); 
         const len = res.headers.get('Content-Length');
-        el.textContent = len ? formatSize(parseInt(len)) : '—'; 
-    } catch (e) { el.textContent = '—'; }
+        el.textContent = len ? formatSize(parseInt(len)) : ''; 
+    } catch (e) { el.textContent = ''; }
 }
 function renderStickyGif(url, title) {
     const box = document.getElementById('viewGifSticky');
@@ -121,12 +121,15 @@ async function initView() {
     
     document.title = `${initialTitle} - CandyLink69 GIFs`;
     renderStickyGif(initialUrl, initialTitle);
+    
+    // Title set karo
     document.getElementById('viewTitle').textContent = initialTitle;
+    
     renderCategories(currentGif, currentVersion);
     loadSize(initialUrl);
     renderRelated(currentGif, currentVersion);
 
-    // 🔥 Full Video Button Logic
+    // Full Video Button Logic
     if (currentGif.full) {
         const fullBtnContainer = document.getElementById('fullVideoContainer');
         const fullBtn = document.getElementById('fullVideoBtn');
@@ -142,7 +145,7 @@ async function initView() {
     
     // Show toggle if url2 exists
     if (currentGif.url2) {
-        document.getElementById('toggleCaptionWrapper').style.display = 'flex'; // FIXED: flex instead of block
+        document.getElementById('toggleCaptionWrapper').style.display = 'flex';
         if (currentVersion === 'normal') document.getElementById('captionToggle').classList.add('active');
     } else {
         document.getElementById('toggleCaptionWrapper').style.display = 'none';
