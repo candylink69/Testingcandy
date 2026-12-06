@@ -63,15 +63,19 @@ function renderRelated(gif, type) {
         if (img.complete && img.naturalWidth) apply(); else img.addEventListener('load', apply, { once: true });
     });
 }
+
 function toggleCaption() {
     if (!currentGif || !currentGif.url2) return;
     currentVersion = currentVersion === 'captioned' ? 'normal' : 'captioned';
-    const toggle = document.getElementById('captionToggle');
+    
+    // Fix: Hide toggle if switching to normal
+    document.getElementById('toggleCaptionWrapper').style.display = 'none';
+
     const stickyBox = document.getElementById('viewGifSticky');
     const titleEl = document.getElementById('viewTitle');
-    toggle.classList.toggle('active', currentVersion === 'normal');
     const newUrl = currentVersion === 'captioned' ? currentGif.url1 : currentGif.url2;
     const newTitle = currentVersion === 'captioned' ? (currentGif.title1 || currentGif.id) : (currentGif.title2 || currentGif.id);
+    
     const url = new URL(window.location); url.searchParams.set('from', currentVersion); window.history.replaceState({}, '', url);
     stickyBox.style.opacity = '0';
     setTimeout(() => {
@@ -94,6 +98,12 @@ async function downloadCurrentGif() {
     } catch (e) { btn.textContent = '❌ Fail'; }
     setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 2000);
 }
+function goBackToGifs(e) {
+    if (e) e.preventDefault();
+    const url = sessionStorage.getItem('gifsReturnUrl') || 'index.html';
+    sessionStorage.removeItem('gifsReturnUrl');
+    window.location.href = url;
+}
 async function initView() {
     await loadCategories();
     const params = new URLSearchParams(window.location.search);
@@ -109,9 +119,12 @@ async function initView() {
     renderStickyGif(initialUrl, initialTitle);
     document.getElementById('viewTitle').textContent = initialTitle;
     renderCategories(currentGif, currentVersion); loadSize(initialUrl); renderRelated(currentGif, currentVersion);
-    if (currentGif.url2) {
+    
+    // Fix: Show toggle ONLY if Captioned version AND url2 exists
+    if (currentVersion === 'captioned' && currentGif.url2) {
         document.getElementById('toggleCaptionWrapper').style.display = 'block';
-        if (currentVersion === 'normal') document.getElementById('captionToggle').classList.add('active');
+    } else {
+        document.getElementById('toggleCaptionWrapper').style.display = 'none';
     }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initView); else initView();
