@@ -136,6 +136,30 @@ body { padding-bottom: 20px; }
         gap: 6px;
     }
 }
+/* 3D Buttons */
+.gif-type-btn { 
+    padding: 10px 6px; /* Height kam ki */
+    box-shadow: 0 4px 0 #881800, 0 5px 10px rgba(0,0,0,0.3); /* 3D */
+    position: relative; top: 0;
+    transition: 0.1s;
+}
+.gif-type-btn.normal { box-shadow: 0 4px 0 #0a1a3a, 0 5px 10px rgba(0,0,0,0.3); }
+.gif-type-btn:active { top: 4px; box-shadow: 0 0 0 transparent; }
+
+/* Search Icon & Latest Mix */
+.mix-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 6px;
+    position: relative;
+}
+.mix-search-btn {
+    background: transparent; border: none;
+    color: #ff9900; font-size: 16px; cursor: pointer;
+    padding: 4px;
+}
 
 /* ---------- Categories View ---------- */
 .categories-grid .category-card {
