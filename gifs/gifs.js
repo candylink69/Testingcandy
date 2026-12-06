@@ -19,8 +19,7 @@ function toggleSearch() {
     const wrapper = document.getElementById('searchWrapper');
     if (wrapper.style.display === 'none') {
         wrapper.style.display = 'block';
-        const input = document.getElementById('searchInput');
-        if (input) input.focus();
+        document.getElementById('homeSearchInput').focus();
     } else {
         wrapper.style.display = 'none';
     }
@@ -57,10 +56,10 @@ function processGifsData() {
     });
 }
 
-// 🔥 NAYA SEARCH LOGIC (Categories first, then GIFs)
-function setupGifSearch() {
-    const input = document.getElementById('searchInput');
-    const results = document.getElementById('searchResults');
+// 🔥 Search Logic Setup (Common for both Home and Section)
+function setupGifSearch(inputId, resultsId) {
+    const input = document.getElementById(inputId);
+    const results = document.getElementById(resultsId);
     if (!input || !results) return;
 
     input.addEventListener('input', function() {
@@ -271,7 +270,9 @@ async function initGifs() {
         document.getElementById('gifsHomeView').style.display = 'none';
         document.getElementById('gifsSectionView').style.display = 'block';
         renderSection();
-        setupGifSearch(); // Search init for section
+        
+        // Setup search for Section
+        setupGifSearch('sectionSearchInput', 'sectionSearchResults');
         
         document.querySelectorAll('#gifsSectionView .tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
         if (currentTab === 'categories') switchTab('categories');
@@ -283,7 +284,10 @@ async function initGifs() {
         document.getElementById('gifsSectionView').style.display = 'none';
         document.getElementById('gifsHomeView').style.display = 'block';
         renderHome();
-        setupGifSearch(); // Search init for home
+        
+        // Setup search for Home
+        setupGifSearch('homeSearchInput', 'homeSearchResults');
+        
         window.addEventListener('resize', () => applyMasonry(document.getElementById('homeMixedGrid')));
     }
 }
