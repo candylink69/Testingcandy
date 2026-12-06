@@ -99,3 +99,34 @@ body { padding-bottom: 20px; }
     .section-ctrl-left, .section-ctrl-right { font-size: 10px; }
     .section-header-row { gap: 6px; padding: 0 10px; }
 }
+
+/* ============ FULL VIDEO BUTTON (3D) ============ */
+.watch-full-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(145deg, #2ecc71, #27ae60);
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 24px;
+    border-radius: 30px;
+    border: 1px solid #58d68d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    top: 0;
+    box-shadow: 0 5px 0 #1e8449, 0 8px 15px rgba(46, 204, 113, 0.3);
+    transition: all 0.1s ease;
+}
+
+.watch-full-btn:active {
+    top: 5px;
+    box-shadow: 0 0px 0 transparent, 0 2px 5px rgba(46, 204, 113, 0.2);
+}
+
+.watch-full-btn i {
+    font-size: 18px;
+}
