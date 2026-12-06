@@ -123,7 +123,7 @@ function renderSection() {
     const heading = document.getElementById('sectionHeading');
     const tabsWrapper = document.getElementById('tabsWrapper');
     const swipeInd = document.getElementById('swipeIndicator');
-    const controls = document.getElementById('gifsHeaderControls');
+    const backToCatContainer = document.getElementById('backToCatContainer');
 
     // 🔥 CATEGORY SELECT HUI HAI (Naya Page View)
     if (currentCategory) {
@@ -131,15 +131,9 @@ function renderSection() {
         heading.textContent = `📁 ${catName}`;
         document.title = `${catName} - CandyLink69`;
         
-        // Add "Back to Categories" button with 3D push effect
-        if (controls && !document.getElementById('backToCategoryBtn')) {
-            const btn = document.createElement('a');
-            btn.id = 'backToCategoryBtn';
-            btn.href = `?type=${currentType}`;
-            btn.className = 'back-btn';
-            btn.style.cssText = 'padding: 4px 14px; font-size: 12px;';
-            btn.innerHTML = '← Categories';
-            controls.appendChild(btn);
+        // Right side me "Categories" ka button lagao
+        if (backToCatContainer) {
+            backToCatContainer.innerHTML = `<a href="?type=${currentType}" class="back-btn" style="padding: 4px 10px; font-size: 11px;">Categories →</a>`;
         }
 
         tabsWrapper.style.display = 'none';
@@ -157,8 +151,8 @@ function renderSection() {
         heading.textContent = currentType === 'captioned' ? '💬 Caption GIFs' : '🖼️ Normal GIFs';
         document.title = (currentType === 'captioned' ? 'Caption GIFs' : 'Normal GIFs') + ' - CandyLink69';
         
-        const catBtn = document.getElementById('backToCategoryBtn');
-        if (catBtn) catBtn.remove();
+        // Right button hata do
+        if (backToCatContainer) backToCatContainer.innerHTML = '';
 
         tabsWrapper.style.display = 'block';
         swipeInd.style.display = 'block';
