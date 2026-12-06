@@ -7,6 +7,8 @@ let currentTab = 'latest';
 let filteredGifs = [];
 let homeLoaded = 0;
 let touchStartX = 0, touchStartY = 0;
+let isNormalVersion = false;
+let processedGifData = null; // Isme chal rha gif save hoga
 const SWIPE_THRESHOLD = 80;
 
 function escapeHtml(str) {
@@ -259,6 +261,100 @@ function handleTouchEnd(e) {
     if (dx > 0 && currentTab === 'categories') switchTab('latest');
     else if (dx < 0 && currentTab === 'latest') switchTab('categories');
 }
+// Tags ko render karo (Clickable)
+function renderCategories(gif) {
+    const box = document.getElementById('viewTags');
+    if (!box) return;
+    if (!gif.categories || !gif.categories.length) { box.innerHTML = ''; return; }
+    
+    box.innerHTML = gif.categories.map(cid => {
+        const catName = getCategoryName(gif.type, cid);
+        // Tags pe click karne se category page khulega
+        return `<span class="category-tag" onclick="window.location.href='index.html?type=${gif.type}&category=${cid}'" style="cursor:pointer;">${escapeHtml(catName)}</span>`;
+    }).join('');
+}
+
+// Toggle Logic
+function toggleCaption() {
+    if (!currentGif || !currentGif.url2) return;
+    isNormalVersion = !isNormalVersion;
+    
+    const toggle = document.getElementById('captionToggle');
+    const stickyImg = document.querySelector('.view-gif-sticky img');
+    const stickyVideo = document.querySelector('.view-gif-sticky video');
+    const titleEl = document.getElementById('viewTitle');
+
+    toggle.classList.toggle('active', isNormalVersion);
+
+    const newUrl = isNormalVersion ? currentGif.url2 : currentGif.url;
+    const newTitle = isNormalVersion ? (currentGif.title2 || currentGif.title) : currentGif.title;
+
+    // Smooth Fade Effect
+    if (stickyImg) stickyImg.style.opacity = '0';
+    if (stickyVideo) stickyVideo.style.opacity = '0';
+
+    setTimeout(() => {
+        if (stickyImg) {
+            stickyImg.src = newUrl;
+            stickyImg.style.opacity = '1';
+        }
+        if (stickyVideo) {
+            stickyVideo.src = newUrl;
+            stickyVideo.style.opacity = '1';
+        }
+        titleEl.textContent = newTitle;
+    }, 200);
+}
+
+async function initView() {
+    await loadCategories();
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (!id) { document.getElementById('viewTitle').textContent = '❌ GIF not found'; return; }
+
+    // Data me dhoondho
+    currentGif = gifsData.find(g => g.id === id);
+    
+    // 🔥 FIX: Agar ID ke sath _normal laga hua hai (Normal section se aaya hai)
+    if (!currentGif && id.endsWith('_normal')) {
+        const baseId = id.replace('_normal', '');
+        const baseGif = gifsData.find(g => g.id === baseId);
+        if (baseGif && baseGif.url2) {
+            // Create a virtual object for the normal version
+            currentGif = {
+                ...baseGif,
+                id: id,
+                type: 'normal',
+                title: baseGif.title2 || baseGif.title,
+                url: baseGif.url2,
+                thumb: baseGif.url2
+            };
+            // Hide toggle because we are already viewing the normal version
+            document.getElementById('toggleCaptionWrapper').style.display = 'none';
+        }
+    }
+
+    if (!currentGif) { document.getElementById('viewTitle').textContent = '❌ GIF not found'; return; }
+
+    document.title = `${currentGif.title || currentGif.id} - CandyLink69 GIFs`;
+    const canonical = document.getElementById('dynamicCanonical');
+    if (canonical) canonical.href = `https://candylink69.com/gifs/view.html?id=${encodeURIComponent(id)}`;
+
+    renderStickyGif(currentGif);
+    document.getElementById('viewTitle').textContent = currentGif.title || currentGif.id;
+    renderCategories(currentGif);
+    loadSize(currentGif);
+    renderRelated(currentGif);
+
+    // 🔥 Check karo agar toggle dikhana chahiye
+    if (currentGif.type === 'captioned' && currentGif.url2 && !id.endsWith('_normal')) {
+        document.getElementById('toggleCaptionWrapper').style.display = 'block';
+    }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initView);
+else initView();
 
 // ========== INIT ==========
 async function initGifs() {
