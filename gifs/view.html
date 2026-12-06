@@ -4,66 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GIF - CandyLink69</title>
-    <meta name="description" content="View GIF on CandyLink69.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="gifs.css">
-    <link rel="canonical" id="dynamicCanonical" href="https://candylink69.com/gifs/view.html">
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
-    <link rel="manifest" href="/icons/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32x32.png">
+    <link rel="manifest" href="../icons/site.webmanifest">
 </head>
 <body>
-
     <div id="sideMenu"></div>
-
     <div class="container">
         <div id="headerContainer"></div>
+        <div id="socialContainer"></div>
 
+        <!-- Fix: Added Gap to Buttons -->
         <div class="view-top-bar">
-    <a href="index.html" onclick="goBackToGifs(event)" class="back-btn">← Back to GIFs</a>
-    <a href="../" class="back-btn home-btn">🏠 Main Site</a>
-        </div>
-        <!-- Sticky GIF -->
-        <div class="view-gif-sticky" id="viewGifSticky">
-            <!-- injected -->
+            <a href="index.html" onclick="goBackToGifs(event)" class="back-btn">← Back to GIFs</a>
+            <a href="../index.html" class="back-btn">🏠 Main Site</a>
         </div>
 
-        <!-- Size + Download + Tags (Combined Row) -->
-<div class="view-action-row">
-    <div class="view-tags-container" id="viewTags"></div>
-    <div class="view-download-area">
-        <span class="view-size-text" id="viewSize">...</span>
-        <button class="view-download-btn" id="downloadBtn" onclick="downloadCurrentGif()">⬇ DL</button>
-    </div>
-</div>
+        <div class="view-gif-sticky" id="viewGifSticky"></div>
 
-<!-- Title -->
-<div class="view-title" id="viewTitle"></div>
-        <!-- 🔥 NAYA: Toggle Caption (Sirf tab dikhega jab Link2 hoga) -->
-<div id="toggleCaptionWrapper" style="display:none; margin: 15px 0; text-align: center;">
-    <span style="color: #ccc; font-size: 13px; margin-right: 10px;">Remove Caption</span>
-    <div class="toggle-switch" id="captionToggle" onclick="toggleCaption()">
-        <div class="toggle-knob"></div>
-    </div>
-</div>
+        <div class="view-action-row">
+            <div class="view-tags-container" id="viewTags"></div>
+            <div class="view-download-area">
+                <span class="view-size-text" id="viewSize">...</span>
+                <!-- Fix: Download Text and Spacing -->
+                <button class="view-download-btn" id="downloadBtn" onclick="downloadCurrentGif()">Download</button>
+            </div>
+        </div>
 
-        <!-- Categories -->
-        <div class="video-categories" id="viewCategories" style="justify-content:center; margin-bottom:16px;"></div>
+        <div class="view-title" id="viewTitle"></div>
 
-        <!-- Related -->
-        <div class="view-related-heading">🔥 Related GIFs</div>
+        <!-- Toggle Button Wrapper -->
+        <div id="toggleCaptionWrapper" style="display:none; margin: 15px 0; text-align: center;">
+            <span style="color: #ccc; font-size: 13px; margin-right: 10px;">Remove Caption</span>
+            <div class="toggle-switch" id="captionToggle" onclick="toggleCaption()">
+                <div class="toggle-knob"></div>
+            </div>
+        </div>
+
+        <div class="view-related-heading" style="font-size: 15px; font-weight: bold; color: #ff9900; text-align: center; margin: 20px 0 10px; letter-spacing: 1px;">🔥 Related GIFs</div>
         <div class="masonry-grid" id="viewRelatedGrid"></div>
 
-        <div id="socialContainer"></div>
+        <div id="footerContainer"></div>
     </div>
 
     <script src="../age-gate.js" async></script>
     <script src="data.js"></script>
-    <script src="js/ads.js"></script>
     <script src="../js/common.js"></script>
     <script src="view.js"></script>
-
 </body>
 </html>
