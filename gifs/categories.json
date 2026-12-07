@@ -2,7 +2,7 @@
   "captioned": [
     { "id": "c-funny", "name": "😂 Funny", "thumb": "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" },
     { "id": "c-memes", "name": "💬 Memes", "thumb": "https://via.placeholder.com/320x180?text=Memes" },
-    { "id": "c-dark", "name": "🌑 Dark", "thumb": "https://via.placeholder.com/320x180?text=Dark" },
+    { "id": "c-dark", "name": "🌑 Dark", "thumb": "https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif" },
     { "id": "c-text", "name": "📝 Text", "thumb": "https://via.placeholder.com/320x180?text=Text" }
   ],
   "normal": [
