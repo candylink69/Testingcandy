@@ -1,6 +1,6 @@
 {
   "captioned": [
-    { "id": "c-funny", "name": "😂 Funny", "thumb": "https://via.placeholder.com/320x180?text=Funny" },
+    { "id": "c-funny", "name": "😂 Funny", "thumb": "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" },
     { "id": "c-memes", "name": "💬 Memes", "thumb": "https://via.placeholder.com/320x180?text=Memes" },
     { "id": "c-dark", "name": "🌑 Dark", "thumb": "https://via.placeholder.com/320x180?text=Dark" },
     { "id": "c-text", "name": "📝 Text", "thumb": "https://via.placeholder.com/320x180?text=Text" }
