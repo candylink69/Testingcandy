@@ -6,7 +6,7 @@
     { "id": "c-text", "name": "📝 Text", "thumb": "https://via.placeholder.com/320x180?text=Text" }
   ],
   "normal": [
-    { "id": "n-cute", "name": "🥰 Cute", "thumb": "https://via.placeholder.com/320x180?text=Cute" },
+    { "id": "n-cute", "name": "🥰 Cute", "thumb": "https://media.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif" },
     { "id": "n-dance", "name": "💃 Dance", "thumb": "https://via.placeholder.com/320x180?text=Dance" },
     { "id": "n-reaction", "name": "😲 Reaction", "thumb": "https://via.placeholder.com/320x180?text=Reaction" },
     { "id": "n-aesthetic", "name": "✨ Aesthetic", "thumb": "https://via.placeholder.com/320x180?text=Aesthetic" }
