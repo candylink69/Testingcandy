@@ -1,5 +1,9 @@
 @import url('../css/style.css');
-body { padding-bottom: 20px; }
+body { 
+    padding-bottom: 20px; 
+    overflow-x: hidden; /* 👈 Screen se bahar jane wali cheezein hide ho jayengi */
+    width: 100%;
+}
 
 /* ---------- Ad Banner Top ---------- */
 .gifs-top-ad-wrapper { display: flex; justify-content: center; margin: 2px 0 6px; min-height: 50px; }
