@@ -1,7 +1,7 @@
 @import url('../css/style.css');
 body { 
     padding-bottom: 20px; 
-    overflow-x: hidden; /* 👈 Screen se bahar jane wali cheezein hide ho jayengi */
+    overflow-x: hidden; 
     width: 100%;
 }
 
@@ -122,7 +122,35 @@ body {
 .toggle-switch.active .toggle-knob { left: 20px; }
 
 .view-top-bar { display: flex; justify-content: center; gap: 15px; margin: 10px 0; }
-.view-gif-sticky { position: sticky; top: 0; z-index: 100; background: #0b0b0b; padding: 8px 0; display: flex; justify-content: center; transition: opacity 0.2s; border-radius: 8px; margin-top: 5px; }
+
+/* ============ VIEW PAGE GIF SIZING FIX (Yahan hai wo missing code) ============ */
+.view-gif-sticky { 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+    background: #0b0b0b; 
+    padding: 10px 15px; /* Side se gap */
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    transition: opacity 0.2s; 
+    border-radius: 8px; 
+    margin-top: 5px; 
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.view-gif-sticky img, 
+.view-gif-sticky video {
+    max-width: 100%; /* Screen se bahar nahi jayegi */
+    max-height: 55vh; /* Aadhi screen se zyada nahi legi */
+    width: auto;
+    height: auto;
+    object-fit: contain; /* Cut ya stretch nahi hogi */
+    border-radius: 8px; 
+    border: 1px solid #333; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6); 
+}
 
 @media (max-width: 400px) {
     .section-ctrl-left, .section-ctrl-right { font-size: 10px; }
