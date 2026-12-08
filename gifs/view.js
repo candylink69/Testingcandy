@@ -42,8 +42,15 @@ function renderCategories(gif, type) {
     if (!box) return;
     const typeCats = (gif.categories || []).filter(c => c.startsWith(type === 'captioned' ? 'c-' : 'n-'));
     if (!typeCats.length) { box.innerHTML = '<span style="color:#888;font-size:12px;">No tags</span>'; return; }
+    
     box.innerHTML = '<span style="color:#ff9900;font-weight:bold;font-size:13px;margin-right:4px;">Tag:</span>' +
-        typeCats.map(cid => `<span class="category-tag" onclick="window.location.href='index.html?type=${type}&category=${cid}&tab=categories'" style="cursor:pointer;">${escapeHtml(getCategoryName(type, cid))}</span>`).join('');
+        typeCats.map(cid => {
+            // URL se &tab=categories hata diya
+            const targetUrl = `index.html?type=${type}&category=${cid}`;
+            
+            // -webkit-tap-highlight-color se blue box hat jayega aur user-select se text select nahi hoga
+            return `<span class="category-tag" onclick="window.location.href='${targetUrl}'" style="cursor:pointer; -webkit-tap-highlight-color: transparent; user-select: none; display: inline-block;">${escapeHtml(getCategoryName(type, cid))}</span>`;
+        }).join('');
 }
 function renderRelated(gif, type) {
     const grid = document.getElementById('viewRelatedGrid');
