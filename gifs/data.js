@@ -13,8 +13,8 @@ const gifsData = [
         categories: ['c-funny', 'n-reaction'],
         url1: 'https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif',
         title1: 'Mind blown reaction',
-        url2: '', // Agar normal version nahi hai to khaali chhod do
-        title2: '',
+        url2: 'https://i.postimg.cc/KzkdPYJG/GIF-20261205-160347-727.gif', // Agar normal version nahi hai to khaali chhod do
+        title2: 'thumba',
         full: 'video.html?v=V001'
     }
 ];
